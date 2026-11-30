@@ -47,3 +47,8 @@ next-env.d.ts
 local-*.png
 nudge-*.png
 test-alphabet.png
+see_cursor.png
+my_projects_card_verified.png
+projects_two_cards_verified.png
+scratch_measure.js
+src/app/measure/

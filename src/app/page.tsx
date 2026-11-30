@@ -2,13 +2,11 @@ import SmoothScroll from "@/components/effects/SmoothScroll";
 import Navbar from "@/components/layout/Navbar";
 import HomeSection from "@/components/home/HomeSection";
 import Footer from "@/components/layout/Footer";
-import { LanguageProvider } from "@/context/LanguageContext";
 
 export default function Home() {
   return (
-    <LanguageProvider>
-      <SmoothScroll>
-        <div className="flex flex-col min-h-screen bg-white bg-blueprint-grid text-[#0F172A] relative selection:bg-neutral-900 selection:text-white">
+    <SmoothScroll>
+      <div className="flex flex-col min-h-screen bg-white bg-blueprint-grid text-[#0F172A] relative selection:bg-neutral-900 selection:text-white">
         {/* Navigation Bar */}
         <Navbar />
 
@@ -21,6 +19,5 @@ export default function Home() {
         <Footer />
       </div>
     </SmoothScroll>
-    </LanguageProvider>
   );
 }

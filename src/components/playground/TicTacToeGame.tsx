@@ -186,7 +186,7 @@ export default function TicTacToeGame({ soundEnabled }: TicTacToeProps) {
             }`}
           >
             <Users className="w-3.5 h-3.5" />
-            <span>2 PLAYERS</span>
+            <span>{t("2 PLAYERS", "2 PEMAIN")}</span>
           </button>
 
           <motion.button
@@ -209,12 +209,12 @@ export default function TicTacToeGame({ soundEnabled }: TicTacToeProps) {
           <span className="text-sm font-black">{scoreX}</span>
         </div>
         <div className="px-4 py-2 bg-neutral-100 border-2 border-black shadow-[2px_2px_0px_#000] flex items-center gap-2">
-          <span>DRAW:</span>
+          <span>{t("DRAW:", "SERI:")}</span>
           <span className="text-sm font-black">{draws}</span>
         </div>
         <div className="px-4 py-2 bg-[#E11D5A]/20 border-2 border-black shadow-[2px_2px_0px_#000] flex items-center gap-2">
           <span className="text-[#E11D5A] font-black text-sm">◯</span>
-          <span>{vsBot ? "BOT O" : "PLAYER O"}:</span>
+          <span>{vsBot ? "BOT O" : t("PLAYER O", "PEMAIN O")}:</span>
           <span className="text-sm font-black">{scoreO}</span>
         </div>
       </div>
@@ -275,17 +275,27 @@ export default function TicTacToeGame({ soundEnabled }: TicTacToeProps) {
             className="inline-flex items-center gap-2 px-5 py-2 bg-[#10B981] border-2 border-black font-mono text-sm font-black text-black shadow-[3px_3px_0px_#000]"
           >
             <Trophy className="w-4 h-4 text-black stroke-[2.5]" />
-            <span>PEMENANG: {winInfo.winner === "X" ? "PLAYER X" : vsBot ? "BYTE BOT O" : "PLAYER O"} MENANG!</span>
+            <span>
+              {t(
+                `WINNER: ${winInfo.winner === "X" ? "PLAYER X" : vsBot ? "BYTE BOT O" : "PLAYER O"} WON!`,
+                `PEMENANG: ${winInfo.winner === "X" ? "PLAYER X" : vsBot ? "BYTE BOT O" : "PLAYER O"} MENANG!`
+              )}
+            </span>
             <Trophy className="w-4 h-4 text-black stroke-[2.5]" />
           </motion.div>
         ) : isDraw ? (
           <div className="inline-flex items-center gap-2 px-5 py-2 bg-[#FFF275] border-2 border-black font-mono text-sm font-black text-black shadow-[3px_3px_0px_#000]">
             <MinusCircle className="w-4 h-4 text-black stroke-[2.5]" />
-            <span>HASIL IMBANG / DRAW!</span>
+            <span>{t("IT'S A DRAW!", "HASIL IMBANG / DRAW!")}</span>
           </div>
         ) : (
           <div className="font-mono text-xs font-bold text-neutral-600">
-            GILIRAN: {isXNext ? "PLAYER X (✕)" : vsBot ? "BYTE BOT (◯)..." : "PLAYER O (◯)"}
+            {t("TURN: ", "GILIRAN: ")}
+            {isXNext
+              ? "PLAYER X (✕)"
+              : vsBot
+              ? "BYTE BOT (◯)..."
+              : t("PLAYER O (◯)", "PEMAIN O (◯)")}
           </div>
         )}
       </div>

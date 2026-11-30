@@ -7,7 +7,6 @@ import Footer from "@/components/layout/Footer";
 import LetsTalkSection from "@/components/home/LetsTalkSection";
 import ContactSection from "@/components/home/ContactSection";
 import CaseStudyClient from "@/components/projects/CaseStudyClient";
-import { LanguageProvider } from "@/context/LanguageContext";
 import { getProjectById, getProjects } from "@/services/portfolio";
 
 export const dynamic = "force-dynamic";
@@ -46,26 +45,24 @@ export default async function ProjectDetailPage({ params }: Props) {
   const otherProjects = allProjects.filter((p) => p.id !== project.id);
 
   return (
-    <LanguageProvider>
-      <SmoothScroll>
-        <div className="flex flex-col min-h-screen bg-white bg-blueprint-grid text-[#0F172A] relative selection:bg-neutral-900 selection:text-white">
-          {/* Top Architectural Navbar & Single Ruler */}
-          <Navbar />
-          <MeasurementRuler position="top" />
+    <SmoothScroll>
+      <div className="flex flex-col min-h-screen bg-white bg-blueprint-grid text-[#0F172A] relative selection:bg-neutral-900 selection:text-white">
+        {/* Top Architectural Navbar & Single Ruler */}
+        <Navbar />
+        <MeasurementRuler position="top" />
 
-          {/* Main Case Study Content */}
-          <main className="flex-1 flex flex-col bg-transparent">
-            <CaseStudyClient project={project} otherProjects={otherProjects} />
+        {/* Main Case Study Content */}
+        <main className="flex-1 flex flex-col bg-transparent">
+          <CaseStudyClient project={project} otherProjects={otherProjects} />
 
-            {/* Let's Talk & Contact Sections */}
-            <LetsTalkSection />
-            <ContactSection />
-          </main>
+          {/* Let's Talk & Contact Sections */}
+          <LetsTalkSection />
+          <ContactSection />
+        </main>
 
-          {/* Footer (Renders exactly one measurement ruler consistently) */}
-          <Footer />
-        </div>
-      </SmoothScroll>
-    </LanguageProvider>
+        {/* Footer (Renders exactly one measurement ruler consistently) */}
+        <Footer />
+      </div>
+    </SmoothScroll>
   );
 }

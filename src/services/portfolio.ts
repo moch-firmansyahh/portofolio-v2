@@ -114,6 +114,7 @@ export async function getProjects(): Promise<Project[]> {
       tags: safeParseJson<string[]>(d.tags, []),
       metrics: d.metrics ? String(d.metrics) : undefined,
       year: String(d.year || "2024"),
+      date: d.date ? String(d.date) : undefined,
       demoUrl: String(d.demo_url || d.demoUrl || "#"),
       githubUrl: String(d.github_url || d.githubUrl || "#"),
       highlights: safeParseJson<string[]>(d.highlights, []),

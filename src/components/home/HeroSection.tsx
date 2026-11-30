@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
 import { PERSONAL_INFO as DEFAULT_INFO } from "@/data/portfolioData";
 import { getProfile } from "@/services/portfolio";
@@ -268,7 +269,7 @@ export default function HeroSection() {
       </div>
 
       {/* 3. Main Centerpiece: DEAD-CENTERED Cyan Selection Box matching Screenshot 3 */}
-      <div className="relative z-10 flex flex-col items-center justify-center w-full px-4 mx-auto my-auto pt-6 sm:pt-8 md:pt-10 pb-2">
+      <div className="relative z-10 flex flex-col items-center justify-center w-full px-4 mx-auto my-auto pt-10 sm:pt-14 md:pt-16 pb-2">
         {/* The Cyan Selection Bounding Box - strictly centered with symmetric padding */}
         <div
           ref={cyanBoxRef}
@@ -289,20 +290,20 @@ export default function HeroSection() {
         >
           {/* Left Tilted Sticky Note (Pastel Mint) - Stuck tightly across top-left cyan border */}
           <div
-            className="absolute -top-5 sm:-top-6 left-2 sm:left-4 md:left-6 transform -rotate-6 z-30 select-none cursor-default"
+            className="absolute -top-5 sm:-top-6 left-1 sm:left-4 md:left-6 transform -rotate-6 z-30 select-none cursor-default"
           >
-            <div className="bg-[#A7F3D0] text-neutral-900 border border-black/20 shadow-[3px_3px_0px_rgba(0,0,0,0.12)] px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-xs font-sans text-xs sm:text-sm md:text-base font-bold whitespace-nowrap">
+            <div className="bg-[#A7F3D0] text-neutral-900 border border-black/20 shadow-[2px_2px_0px_rgba(0,0,0,0.12)] sm:shadow-[3px_3px_0px_rgba(0,0,0,0.12)] px-2.5 py-1 xs:px-3 xs:py-1.5 sm:px-5 sm:py-2 rounded-xs font-sans text-[10px] xs:text-xs sm:text-sm md:text-base font-bold whitespace-nowrap">
               {t("Currently at Telkom University", "Mahasiswa di Telkom University")}
             </div>
           </div>
 
-          {/* Center Handwritten "my name is" - Nestled snugly right above top cyan line */}
-          <div className="absolute -top-12 sm:-top-14 left-1/2 -translate-x-1/2 flex flex-col items-center z-25 select-none pointer-events-none">
+          {/* Center Handwritten "my name is" - Elevated cleanly above top cyan line & handle box */}
+          <div className="absolute -top-15 sm:-top-17 md:-top-19 left-1/2 -translate-x-1/2 flex flex-col items-center z-25 select-none pointer-events-none">
             <span
               style={{ fontFamily: "var(--font-caveat), cursive" }}
               className="text-3xl sm:text-4xl md:text-[42px] text-neutral-900 font-normal tracking-[-0.03em] leading-[1.2] whitespace-nowrap"
             >
-              my name is
+              {t("my name is", "nama saya")}
             </span>
             <svg
               className="w-16 sm:w-20 h-2.5 text-neutral-900 -mt-0.5"
@@ -326,9 +327,9 @@ export default function HeroSection() {
 
           {/* Right Tilted Sticky Note (Pastel Peach) - Stuck tightly across top-right cyan border */}
           <div
-            className="absolute -top-5 sm:-top-6 right-2 sm:right-4 md:right-6 transform rotate-4 z-30 select-none cursor-default"
+            className="absolute -top-5 sm:-top-6 right-1 sm:right-4 md:right-6 transform rotate-4 z-30 select-none cursor-default"
           >
-            <div className="bg-[#FED7AA] text-neutral-900 border border-black/20 shadow-[3px_3px_0px_rgba(0,0,0,0.12)] px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-xs font-sans text-xs sm:text-sm md:text-base font-bold whitespace-nowrap">
+            <div className="bg-[#FED7AA] text-neutral-900 border border-black/20 shadow-[2px_2px_0px_rgba(0,0,0,0.12)] sm:shadow-[3px_3px_0px_rgba(0,0,0,0.12)] px-2.5 py-1 xs:px-3 xs:py-1.5 sm:px-5 sm:py-2 rounded-xs font-sans text-[10px] xs:text-xs sm:text-sm md:text-base font-bold whitespace-nowrap">
               {t("Frontend & Security Enthusiast", "Frontend & Cyber Security")}
             </div>
           </div>
@@ -355,7 +356,7 @@ export default function HeroSection() {
 
           {/* 100% Mathematically and Optically Centered: MOCH FIRMANSYAH in Flux Variable */}
           <div className="w-full flex items-center justify-center text-black m-0 p-0">
-            <h1 className="font-flux text-4xl sm:text-6xl md:text-7xl lg:text-[76px] xl:text-[84px] leading-[0.88] tracking-[-0.03em] uppercase text-neutral-900 text-center select-none whitespace-normal sm:whitespace-nowrap">
+            <h1 className="font-flux text-[32px] xs:text-4xl sm:text-6xl md:text-7xl lg:text-[76px] xl:text-[84px] leading-[0.92] sm:leading-[0.88] tracking-[-0.03em] uppercase text-neutral-900 text-center select-none whitespace-normal sm:whitespace-nowrap">
               MOCH FIRMANSYAH
             </h1>
           </div>
@@ -371,57 +372,57 @@ export default function HeroSection() {
       </div>
 
       {/* 4. Floating Callout Badges: Frontend Developer & BDG, IN (1:1 with reference) */}
-      <div className="relative z-10 w-full max-w-6xl px-4 flex flex-col items-center mt-14 sm:mt-20 mx-auto">
-        {/* Left: Yellow "FRONTEND DEVELOPER" — drifts LEFT */}
+      <div className="relative z-10 w-full max-w-6xl px-4 flex flex-col items-center mt-14 sm:mt-20 md:mt-24 mx-auto">
+        {/* Left: Yellow "FULL STACK DEVELOPER" — responsive safe positioning */}
         <motion.div
           animate={{
-            y: [-6, 6, -6],
-            x: [-28, -14, -28],
-            rotate: [-14, -8, -14],
+            y: [-4, 4, -4],
+            x: [-3, 3, -3],
+            rotate: [-8, -4, -8],
           }}
           transition={{
             repeat: Infinity,
             duration: 5,
             ease: "easeInOut",
           }}
-          className="absolute -left-2 sm:-left-6 md:-left-10 lg:-left-16 xl:-left-24 -top-2 sm:top-0 z-20 select-none cursor-default"
+          className="absolute left-3 xs:left-4 sm:-left-4 md:-left-8 lg:-left-16 -top-11 xs:-top-10 sm:-top-6 md:top-0 z-20 select-none cursor-default"
         >
           <div className="relative select-none">
             {/* Pill capsule body */}
-            <div className="flex items-center bg-[#F3A935] border-[2.5px] border-black rounded-l-full rounded-r-lg px-5 py-2 sm:px-6 sm:py-2.5 shadow-[3px_3px_0px_#000]">
-              <span className="font-mono font-black text-[11px] sm:text-[13px] text-black tracking-[0.12em] uppercase whitespace-nowrap">
+            <div className="flex items-center bg-[#F3A935] border-2 sm:border-[2.5px] border-black rounded-l-full rounded-r-lg px-3 py-1.5 xs:px-4 xs:py-2 sm:px-6 sm:py-2.5 shadow-[2px_2px_0px_#000] sm:shadow-[3px_3px_0px_#000]">
+              <span className="font-mono font-black text-[9.5px] xs:text-[11px] sm:text-[13px] text-black tracking-[0.08em] sm:tracking-[0.12em] uppercase whitespace-nowrap">
                 {t("FULL STACK DEVELOPER", "FULL STACK DEVELOPER")}
               </span>
             </div>
             {/* Arrow cursor pinned to top-right corner */}
-            <svg width="28" height="28" viewBox="0 0 20 20" className="absolute -top-5 -right-6 -scale-x-100" fill="none">
+            <svg viewBox="0 0 20 20" className="absolute -top-3.5 -right-3.5 sm:-top-5 sm:-right-6 -scale-x-100 w-5 h-5 sm:w-7 sm:h-7" fill="none">
               <path d="M 2 1 L 18 7.5 L 10 10.5 L 7.5 18 Z" fill="#F3A935" stroke="#000" strokeWidth="1.8" strokeLinejoin="round" />
             </svg>
           </div>
         </motion.div>
 
-        {/* Right: Pink "BDG, IN" — drifts RIGHT */}
+        {/* Right: Pink "BDG, IN" — responsive safe positioning */}
         <motion.div
           animate={{
-            y: [6, -6, 6],
-            x: [8, 20, 8],
-            rotate: [8, 14, 8],
+            y: [4, -4, 4],
+            x: [3, -3, 3],
+            rotate: [4, 8, 4],
           }}
           transition={{
             repeat: Infinity,
             duration: 5.4,
             ease: "easeInOut",
           }}
-          className="absolute -right-4 sm:right-0 md:right-4 -top-2 sm:top-0 z-20 select-none cursor-default"
+          className="absolute right-3 xs:right-4 sm:right-0 md:right-4 -top-11 xs:-top-10 sm:-top-6 md:top-0 z-20 select-none cursor-default"
         >
           <div className="relative select-none">
             {/* Arrow cursor pinned to top-left corner (mirrored) */}
-            <svg width="28" height="28" viewBox="0 0 20 20" className="absolute -top-5 -left-6" fill="none">
+            <svg viewBox="0 0 20 20" className="absolute -top-3.5 -left-3.5 sm:-top-5 sm:-left-6 w-5 h-5 sm:w-7 sm:h-7" fill="none">
               <path d="M 2 1 L 18 7.5 L 10 10.5 L 7.5 18 Z" fill="#F43F5E" stroke="#000" strokeWidth="1.8" strokeLinejoin="round" />
             </svg>
             {/* Pill capsule body */}
-            <div className="flex items-center bg-[#F43F5E] border-[2.5px] border-black rounded-r-full rounded-l-lg px-5 py-2 sm:px-6 sm:py-2.5 shadow-[3px_3px_0px_#000]">
-              <span className="font-mono font-black text-[11px] sm:text-[13px] text-white tracking-[0.12em] uppercase whitespace-nowrap">
+            <div className="flex items-center bg-[#F43F5E] border-2 sm:border-[2.5px] border-black rounded-r-full rounded-l-lg px-3 py-1.5 xs:px-4 xs:py-2 sm:px-6 sm:py-2.5 shadow-[2px_2px_0px_#000] sm:shadow-[3px_3px_0px_#000]">
+              <span className="font-mono font-black text-[9.5px] xs:text-[11px] sm:text-[13px] text-white tracking-[0.08em] sm:tracking-[0.12em] uppercase whitespace-nowrap">
                 BDG, IN
               </span>
             </div>
@@ -457,9 +458,8 @@ export default function HeroSection() {
         </h1>
 
         {/* Call to Action Button: [ >> | CONTACT ME ] */}
-        <a
-          href="#contact"
-          onClick={scrollToContact}
+        <Link
+          href="/contact"
           className="mt-6 inline-flex items-center bg-black border-2 border-black shadow-[4px_4px_0px_#000] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#000] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all cursor-pointer group select-none"
         >
           {/* Cyan double arrow square */}
@@ -470,7 +470,7 @@ export default function HeroSection() {
           <span className="px-5 sm:px-6 py-2.5 font-black text-xs sm:text-sm tracking-wider text-white uppercase">
             {t("CONTACT ME", "HUBUNGI SAYA")}
           </span>
-        </a>
+        </Link>
       </div>
 
       {/* 5. Interactive Black Marquee Highlight with 1:1 Attached "YOU" Badge from Screenshot 1 */}

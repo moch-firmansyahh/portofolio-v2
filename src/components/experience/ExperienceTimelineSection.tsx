@@ -338,7 +338,7 @@ export default function ExperienceTimelineSection({
       return {
         badgeBg: "bg-[#00C2FF]",
         badgeText: "text-black",
-        label: `WORK // FULL-STACK INTERNSHIP`,
+        label: t("WORK // FULL-STACK INTERNSHIP", "KERJA // MAGANG FULL-STACK"),
         status: t("ACTIVE // ONGOING ✦", "AKTIF // ONGOING ✦"),
         statusBg: "bg-[#10B981]/15 text-[#065F46] border-[#10B981]",
       };
@@ -347,7 +347,7 @@ export default function ExperienceTimelineSection({
       return {
         badgeBg: "bg-[#FFE600]",
         badgeText: "text-black",
-        label: `CAMPUS // ORGANISASI (LEADERSHIP)`,
+        label: t("CAMPUS // ORGANIZATION (LEADERSHIP)", "KAMPUS // ORGANISASI (KEPEMIMPINAN)"),
         status: t("ACTIVE // ONGOING ✦", "AKTIF // ONGOING ✦"),
         statusBg: "bg-[#10B981]/15 text-[#065F46] border-[#10B981]",
       };
@@ -356,7 +356,7 @@ export default function ExperienceTimelineSection({
       return {
         badgeBg: "bg-[#38C6F4]",
         badgeText: "text-black",
-        label: `CAMPUS // STUDY GROUP (FRONT-END)`,
+        label: t("CAMPUS // STUDY GROUP (FRONT-END)", "KAMPUS // STUDY GROUP (FRONT-END)"),
         status: t("COMPLETED ✓", "SELESAI // MILESTONE ✓"),
         statusBg: "bg-neutral-100 text-neutral-800 border-neutral-600",
       };
@@ -365,7 +365,7 @@ export default function ExperienceTimelineSection({
       return {
         badgeBg: "bg-[#EDB22E]",
         badgeText: "text-black",
-        label: `CAMPUS // STUDY GROUP (LAB CPS)`,
+        label: t("CAMPUS // STUDY GROUP (LAB CPS)", "KAMPUS // STUDY GROUP (LAB CPS)"),
         status: t("COMPLETED ✓", "SELESAI // MILESTONE ✓"),
         statusBg: "bg-neutral-100 text-neutral-800 border-neutral-600",
       };
@@ -373,10 +373,58 @@ export default function ExperienceTimelineSection({
     return {
       badgeBg: "bg-[#10B981]",
       badgeText: "text-white",
-      label: `CAMPUS // STUDY GROUP (GDGoC)`,
+      label: t("CAMPUS // STUDY GROUP (GDGoC)", "KAMPUS // STUDY GROUP (GDGoC)"),
       status: t("COMPLETED ✓", "SELESAI // MILESTONE ✓"),
       statusBg: "bg-neutral-100 text-neutral-800 border-neutral-600",
     };
+  };
+
+  const getLocalizedExperienceData = (exp: ExperienceItem) => {
+    const c = exp.company.toLowerCase();
+    const r = exp.role.toLowerCase();
+
+    let role = exp.role;
+    let period = exp.period;
+    let description = exp.description;
+
+    if (c.includes("reacteev")) {
+      role = t("Full Stack Developer Intern", "Full Stack Developer Intern");
+      period = t("Nov 2026 – Present", "Nov 2026 – Sekarang");
+      description = t(
+        "Assisting in designing, developing, and maintaining scalable web applications and REST APIs as a Full Stack Developer Intern. Engineering responsive front-end interfaces integrated with APIs and services, and building resilient back-end REST endpoints.",
+        "Membantu merancang, mengembangkan, dan memelihara aplikasi web serta API sebagai Full Stack Developer Intern. Mengembangkan antarmuka front-end aplikasi web yang responsif dan terintegrasi dengan API, serta membangun dan memelihara layanan back-end beserta REST API untuk mendukung fitur aplikasi."
+      );
+    } else if (r.includes("kepala") || r.includes("head") || r.includes("lead")) {
+      role = t("Head of Web Development Division", "Kepala Divisi Web Development");
+      period = t("Nov 2026 – Present", "Nov 2026 – Sekarang");
+      description = t(
+        "Leading the Web Development division, coordinating members, projects, and structured web learning curricula. Driving cross-division collaboration to uphold software architecture quality and team growth.",
+        "Memimpin divisi Web Development dan mengoordinasikan anggota, proyek, serta program belajar web. Mendorong kolaborasi lintas divisi untuk menjaga kualitas dan integrasi hasil pengembangan, serta menyusun agenda sesi belajar dan memantau perkembangan anggota divisi."
+      );
+    } else if (c.includes("central computer") || c.includes("cci")) {
+      role = t("Front-End Web Developer Study Group", "Study Group Front-End Web Developer");
+      period = t("Feb 2026 – Nov 2026", "Feb 2026 – Nov 2026");
+      description = t(
+        "Developed interactive, responsive web user interfaces using HTML, CSS, JavaScript, and React. Collaborated closely with cross-functional peers including UI/UX designers and back-end engineers.",
+        "Mengembangkan dan memelihara antarmuka pengguna interaktif untuk berbagai aplikasi web menggunakan HTML, CSS, JavaScript, dan React. Berkolaborasi dengan rekan lintas fungsi, termasuk UI/UX designer dan back-end developer, untuk memastikan integrasi sistem yang lancar. Menerapkan responsive design dan state management pada antarmuka aplikasi web."
+      );
+    } else if (c.includes("laboratory") || c.includes("cps")) {
+      role = t("Full Stack Web Developer Study Group", "Study Group Full Stack Web Developer");
+      period = t("Nov 2025 – Dec 2025", "Nov 2025 – Des 2025");
+      description = t(
+        "Explored end-to-end full-stack web development, bridging frontend interactive interfaces with relational databases, REST APIs with Express.js, MySQL, and cloud deployments.",
+        "Mengeksplorasi dan menerapkan konsep pengembangan web full-stack, menjembatani antarmuka front-end interaktif dengan sistem database back-end. Membangun aplikasi web fungsional menggunakan HTML, CSS, dan JavaScript yang terintegrasi dengan arsitektur server-side, serta mempraktikkan alur kerja full-stack mulai dari perancangan database hingga antarmuka pengguna."
+      );
+    } else if (c.includes("gdg")) {
+      role = t("Web Developer Study Group", "Study Group Web Developer");
+      period = t("Nov 2024 – Jun 2025", "Nov 2024 – Jun 2025");
+      description = t(
+        "Active member of the Web Development Study Group at Google Developer Groups on Campus (GDGoC). Participated in hands-on workshops, peer study sessions, and modern web design practice.",
+        "Berperan aktif sebagai anggota Web Development Study Group di Google Developer Groups on Campus (GDGoC). Berpartisipasi dalam sesi belajar kelompok, diskusi teknis, dan proyek kolaboratif untuk memperdalam pemahaman front-end development dan praktik web terkini."
+      );
+    }
+
+    return { role, period, description };
   };
 
   return (
@@ -502,6 +550,7 @@ export default function ExperienceTimelineSection({
 
               // Dynamic Theme based on role/company
               const theme = getExperienceTheme(exp, index);
+              const localized = getLocalizedExperienceData(exp);
 
               return (
                 <motion.div
@@ -593,7 +642,7 @@ export default function ExperienceTimelineSection({
                           </span>
                           <span className="font-mono text-xs font-bold text-neutral-600 flex items-center gap-1">
                             <Calendar className="w-3.5 h-3.5 text-neutral-500" />
-                            {exp.period}
+                            {localized.period}
                           </span>
                         </div>
 
@@ -607,7 +656,7 @@ export default function ExperienceTimelineSection({
 
                       {/* Main Role & Organization */}
                       <h3 className="text-xl sm:text-2xl font-black text-neutral-900 tracking-tight leading-snug">
-                        {exp.role}
+                        {localized.role}
                       </h3>
                       <p className="font-mono text-xs sm:text-sm font-bold text-neutral-800 mt-1 mb-3 flex flex-wrap items-center gap-2">
                         <span className="font-bold">{exp.company}</span>
@@ -620,7 +669,7 @@ export default function ExperienceTimelineSection({
 
                       {/* Description */}
                       <p className="font-sans text-xs sm:text-sm text-neutral-700 leading-relaxed mb-4">
-                        {exp.description}
+                        {localized.description}
                       </p>
 
                       {/* Mini-Quests: Key Highlights & Takeaways */}
@@ -671,8 +720,8 @@ export default function ExperienceTimelineSection({
                           <BookOpen className="w-3.5 h-3.5" />
                           <span>
                             {isLogOpen
-                              ? t("Tutup Catatan Dapur", "Tutup Catatan Dapur")
-                              : t("Buka Catatan Dapur (Dev Log)", "Buka Catatan Dapur (Dev Log)")}
+                              ? t("Close Dev Log", "Tutup Catatan Dapur")
+                              : t("Open Dev Log (Behind the Scenes)", "Buka Catatan Dapur (Dev Log)")}
                           </span>
                           {isLogOpen ? (
                             <ChevronUp className="w-3.5 h-3.5 ml-0.5" />

@@ -249,6 +249,7 @@ export const PROJECTS: Project[] = [
       "Meraih Juara 3 pada kompetisi hackathon teknologi bergengsi CCI THE HACK (2026)",
     ],
     year: "2026",
+    date: "10 Agustus 2026",
   },
   {
     id: "voluntrip",
@@ -282,6 +283,7 @@ export const PROJECTS: Project[] = [
       "Dukungan Progressive Web App (PWA Standalone), Traveloka-Style Splash Screen, serta Public Share Link dengan token unik",
     ],
     year: "2026",
+    date: "15 Juli 2026",
   },
   {
     id: "manajemen-kontrakan-pa-iman",
@@ -316,6 +318,7 @@ export const PROJECTS: Project[] = [
       "Keunggulan UI/UX: Dual Theme (Dark/Light mode) mulus, animasi welcome screen & loader kustom, serta instalasi PWA standalone",
     ],
     year: "2026",
+    date: "20 Mei 2026",
   },
 ];
 

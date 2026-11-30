@@ -167,7 +167,7 @@ const AboutBioSection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement
                     style={{ fontFamily: "var(--font-caveat), cursive" }}
                     className="text-xl font-bold text-neutral-800 tracking-wide select-none"
                   >
-                    it's me
+                    {t("it's me", "ini saya")}
                   </span>
                 </div>
               </div>

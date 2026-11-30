@@ -22,7 +22,7 @@ export function ModularTitle({
 }) {
   return (
     <h1
-      className={`font-flux text-5xl sm:text-7xl md:text-8xl lg:text-[100px] xl:text-[112px] leading-[0.86] tracking-[-0.03em] uppercase text-neutral-900 text-center select-none ${className}`}
+      className={`font-flux text-4xl xs:text-5xl sm:text-7xl md:text-8xl lg:text-[100px] xl:text-[112px] leading-[0.86] tracking-[-0.03em] uppercase text-neutral-900 text-center select-none ${className}`}
     >
       {text}
     </h1>

@@ -3,6 +3,7 @@
 import React, { useRef } from "react";
 import { motion } from "framer-motion";
 import { ModularSubheading } from "@/components/ui/ModularTypography";
+import { useLanguage } from "@/context/LanguageContext";
 
 /**
  * Folder Tab Badge di pojok kiri atas tiap kuadran
@@ -80,6 +81,7 @@ function DraggableSkillTag({
 }
 
 export default function CoreCapabilitiesSection() {
+  const { t } = useLanguage();
   const q1Ref = useRef<HTMLDivElement>(null);
   const q2Ref = useRef<HTMLDivElement>(null);
   const q3Ref = useRef<HTMLDivElement>(null);
@@ -103,7 +105,7 @@ export default function CoreCapabilitiesSection() {
           <div ref={q1Ref} className="relative w-full h-full">
             {/* Folder Badge di pojok kiri atas */}
             <div className="absolute top-2 left-2 z-20 pointer-events-none">
-              <QuadrantFolderBadge label="FRONT-END & CODE" color="green" />
+              <QuadrantFolderBadge label={t("FRONT-END & CODE", "FRONT-END & KODE")} color="green" />
             </div>
 
             {/* Scattered Skills Tags */}
@@ -157,7 +159,7 @@ export default function CoreCapabilitiesSection() {
           <div ref={q2Ref} className="relative w-full h-full">
             {/* Folder Badge di pojok kiri atas kuadran */}
             <div className="absolute top-2 left-2 z-20 pointer-events-none">
-              <QuadrantFolderBadge label="BACK-END & AI" color="blue" />
+              <QuadrantFolderBadge label={t("BACK-END & AI", "BACK-END & AI")} color="blue" />
             </div>
 
             {/* Scattered Skills Tags */}
@@ -211,7 +213,7 @@ export default function CoreCapabilitiesSection() {
           <div ref={q3Ref} className="relative w-full h-full">
             {/* Folder Badge di pojok kiri atas kuadran */}
             <div className="absolute top-2 left-2 z-20 pointer-events-none">
-              <QuadrantFolderBadge label="DATA & SECURITY" color="yellow" />
+              <QuadrantFolderBadge label={t("DATA & SECURITY", "DATA & KEAMANAN")} color="yellow" />
             </div>
 
             {/* Scattered Skills Tags */}
@@ -223,7 +225,7 @@ export default function CoreCapabilitiesSection() {
               containerRef={q3Ref}
             />
             <DraggableSkillTag
-              label="Prisma ORM & Relasi"
+              label={t("Prisma ORM & Relations", "Prisma ORM & Relasi")}
               color="yellow"
               rotation={-2}
               style={{ left: "14%", top: "62%" }}
@@ -265,7 +267,7 @@ export default function CoreCapabilitiesSection() {
           <div ref={q4Ref} className="relative w-full h-full">
             {/* Folder Badge di pojok kiri atas kuadran */}
             <div className="absolute top-2 left-2 z-20 pointer-events-none">
-              <QuadrantFolderBadge label="TOOLS & SOFT SKILLS" color="pink" />
+              <QuadrantFolderBadge label={t("TOOLS & SOFT SKILLS", "TOOLS & SOFT SKILLS")} color="pink" />
             </div>
 
             {/* Scattered Skills Tags */}
@@ -298,14 +300,14 @@ export default function CoreCapabilitiesSection() {
               containerRef={q4Ref}
             />
             <DraggableSkillTag
-              label="Technical Problem Solving"
+              label={t("Technical Problem Solving", "Pemecahan Masalah Teknis")}
               color="pink"
               rotation={-2}
               style={{ left: "46%", top: "74%" }}
               containerRef={q4Ref}
             />
             <DraggableSkillTag
-              label="Team Leadership (CCI)"
+              label={t("Team Leadership (CCI)", "Kepemimpinan Tim (CCI)")}
               color="pink"
               rotation={3}
               style={{ left: "10%", top: "80%" }}

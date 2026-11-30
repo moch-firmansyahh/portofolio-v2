@@ -62,7 +62,7 @@ const WorkSection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
 
           {/* Selection Tag Badge at Top: WHAT DIVE INTO MY WORK (cyan 1:1) */}
           <div className="absolute -top-3.5 left-4 bg-[#00C2FF] text-black font-mono text-[11px] font-black px-2.5 py-0.5 tracking-wider uppercase select-none shadow-xs">
-            {t("WHAT DIVE INTO MY WORK", "WHAT DIVE INTO MY WORK")}
+            {t("WHAT DIVE INTO MY WORK", "PENGALAMAN KERJA")}
           </div>
 
           {/* Section Header: Timeline */}
@@ -91,7 +91,7 @@ const WorkSection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
                     Reacteev
                   </h3>
                   <p className="font-mono text-xs font-bold text-neutral-600">
-                    Full Stack Developer Intern
+                    {t("Full Stack Developer Intern", "Magang Full Stack Developer")}
                   </p>
                 </div>
               </div>
@@ -106,7 +106,7 @@ const WorkSection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
               <div className="pt-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#A5F3FC] border border-[#67E8F9] rounded-md font-mono text-xs font-black text-neutral-900 tracking-wider">
                   <span className="text-sm">⚡</span>
-                  NOV 2026 - PRESENT
+                  {t("NOV 2026 - PRESENT", "NOV 2026 - SEKARANG")}
                 </span>
               </div>
             </motion.article>
@@ -126,7 +126,7 @@ const WorkSection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
                     CCI UNITEL Universitas Telkom
                   </h3>
                   <p className="font-mono text-xs font-bold text-neutral-600">
-                    Kepala Divisi Web Development
+                    {t("Head of Web Development Division", "Kepala Divisi Web Development")}
                   </p>
                 </div>
               </div>
@@ -141,12 +141,12 @@ const WorkSection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
               <div className="pt-2 flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FEF08A] border border-[#FDE047] rounded-md font-mono text-xs font-black text-neutral-900 tracking-wider">
                   <span className="text-sm">✦</span>
-                  NOV 2026 - PRESENT
+                  {t("NOV 2026 - PRESENT", "NOV 2026 - SEKARANG")}
                 </span>
 
                 <div className="relative pr-8">
                   <AnimatedCursorBadge
-                    text="LEADERSHIP"
+                    text={t("LEADERSHIP", "KEPEMIMPINAN")}
                     bgColor="#00C2FF"
                     textColor="text-neutral-950"
                     className="absolute -top-3 sm:-top-4 right-0"
@@ -171,7 +171,7 @@ const WorkSection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
                     CCI UNITEL Universitas Telkom
                   </h3>
                   <p className="font-mono text-xs font-bold text-neutral-600">
-                    Study Group Front-End Web Developer
+                    {t("Front-End Web Developer Study Group", "Study Group Front-End Web Developer")}
                   </p>
                 </div>
               </div>
@@ -185,7 +185,7 @@ const WorkSection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
 
               <div className="pt-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white border border-neutral-300 rounded-md font-mono text-xs font-bold text-neutral-700 tracking-wider">
-                  FEB 2026 - NOV 2026
+                  {t("FEB 2026 - NOV 2026", "FEB 2026 - NOV 2026")}
                 </span>
               </div>
             </motion.article>
@@ -205,7 +205,7 @@ const WorkSection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
                     CPS Laboratory Universitas Telkom
                   </h3>
                   <p className="font-mono text-xs font-bold text-neutral-600">
-                    Study Group Full Stack Web Developer
+                    {t("Full Stack Web Developer Study Group", "Study Group Full Stack Web Developer")}
                   </p>
                 </div>
               </div>
@@ -219,7 +219,7 @@ const WorkSection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
 
               <div className="pt-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white border border-neutral-300 rounded-md font-mono text-xs font-bold text-neutral-700 tracking-wider">
-                  NOV 2025 - DEC 2025
+                  {t("NOV 2025 - DEC 2025", "NOV 2025 - DES 2025")}
                 </span>
               </div>
             </motion.article>
@@ -239,7 +239,7 @@ const WorkSection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
                     GDGoC Universitas Telkom
                   </h3>
                   <p className="font-mono text-xs font-bold text-neutral-600">
-                    Study Group Web Developer
+                    {t("Web Developer Study Group", "Study Group Web Developer")}
                   </p>
                 </div>
               </div>
@@ -253,7 +253,7 @@ const WorkSection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
 
               <div className="pt-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white border border-neutral-300 rounded-md font-mono text-xs font-bold text-neutral-700 tracking-wider">
-                  NOV 2024 - JUN 2025
+                  {t("NOV 2024 - JUN 2025", "NOV 2024 - JUN 2025")}
                 </span>
               </div>
             </motion.article>

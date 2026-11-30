@@ -145,7 +145,7 @@ export default function ContactFormSection({
               {/* Email */}
               <div className="p-3 bg-neutral-50 hover:bg-[#FFE600]/30 border-2 border-black transition-colors flex items-center justify-between">
                 <div>
-                  <div className="text-[10px] text-neutral-500 font-bold uppercase">PRIMARY EMAIL</div>
+                  <div className="text-[10px] text-neutral-500 font-bold uppercase">{t("PRIMARY EMAIL", "EMAIL UTAMA")}</div>
                   <div className="font-bold text-neutral-900 mt-0.5">{userEmail}</div>
                 </div>
                 <button
@@ -161,8 +161,8 @@ export default function ContactFormSection({
               {/* Location & Time */}
               <div className="p-3 bg-neutral-50 border-2 border-black flex items-center justify-between">
                 <div>
-                  <div className="text-[10px] text-neutral-500 font-bold uppercase">LOCATION BASE</div>
-                  <div className="font-bold text-neutral-900 mt-0.5">Bandung, West Java, ID</div>
+                  <div className="text-[10px] text-neutral-500 font-bold uppercase">{t("LOCATION BASE", "LOKASI ASAL")}</div>
+                  <div className="font-bold text-neutral-900 mt-0.5">{t("Bandung, West Java, ID", "Bandung, Jawa Barat, Indonesia")}</div>
                 </div>
                 <span className="font-bold text-[10px] px-2 py-0.5 bg-[#EDB22E] border border-black">
                   UTC+7
@@ -173,7 +173,7 @@ export default function ContactFormSection({
             {/* Social Links List */}
             <div className="mt-6 pt-5 border-t-2 border-black">
               <div className="text-[10px] font-mono font-black uppercase text-neutral-500 mb-3 flex items-center justify-between">
-                <span>DIRECT SOCIAL NETWORKS</span>
+                <span>{t("DIRECT SOCIAL NETWORKS", "MEDIA SOSIAL RESMI")}</span>
                 <span className="text-[#00C2FF]">✦ VERIFIED</span>
               </div>
               <div className="grid grid-cols-2 gap-2 font-mono text-xs font-bold">

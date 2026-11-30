@@ -338,8 +338,8 @@ export default function ExperienceStickers() {
                 </div>
 
                 <div className="mt-3 pt-1.5 border-t border-black/20 flex items-center justify-between font-mono text-[9px] font-bold opacity-80 uppercase tracking-widest">
-                  <span>STICKER #{idx + 1}</span>
-                  <span>✦ DIE-CUT</span>
+                  <span>{t("STICKER #", "STIKER #")}{idx + 1}</span>
+                  <span>{t("✦ DIE-CUT", "✦ CUTTING")}</span>
                 </div>
               </motion.div>
             );

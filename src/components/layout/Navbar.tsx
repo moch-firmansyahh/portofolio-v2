@@ -92,9 +92,9 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full bg-white select-none">
       {/* 1. Main Topbar */}
-      <div className="h-12 md:h-13 border-b-2 border-black flex items-stretch justify-between px-0 overflow-x-auto scrollbar-none bg-white">
-        {/* Left: Nav Tabs directly from the left edge: Home, About, Skills, Projects, Experience, Contact */}
-        <div className="flex items-stretch shrink-0">
+      <div className="h-12 md:h-13 border-b border-neutral-300 flex items-stretch justify-between px-0 bg-white relative w-full">
+        {/* Left: Nav Tabs (Horizontally scrollable with touch-momentum on mobile/tablet) */}
+        <div className="flex-1 min-w-0 overflow-x-auto scrollbar-none flex items-stretch">
           <nav className="flex items-stretch shrink-0">
             {NAV_ITEMS.map((item) => {
               // Active state is strictly based on the current page route, NOT scroll position!
@@ -109,10 +109,10 @@ export default function Navbar() {
                   key={item.key}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
-                  className={`h-full px-3.5 sm:px-4.5 flex items-center gap-1.5 text-xs sm:text-[13px] font-black uppercase tracking-wider transition-colors shrink-0 cursor-pointer select-none ${
+                  className={`h-full px-3.5 sm:px-5 flex items-center gap-1.5 text-xs sm:text-[13px] font-black uppercase tracking-wider transition-colors shrink-0 cursor-pointer select-none ${
                     isActive
-                      ? "bg-[#00C2FF] text-black border-r-2 border-black"
-                      : "text-neutral-800 hover:bg-neutral-100 border-r border-neutral-300"
+                      ? "bg-[#00C2FF] text-black"
+                      : "text-neutral-800 hover:bg-neutral-100"
                   }`}
                 >
                   <NavIcon type={item.iconType} className={isActive ? "text-black" : "text-neutral-800"} />
@@ -123,8 +123,8 @@ export default function Navbar() {
           </nav>
         </div>
 
-        {/* Right: Language Selector (EN / ID), Badge EM & Heart Contact Button (NO PH, NO F, NO BUY NUDGE) */}
-        <div className="flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 shrink-0">
+        {/* Right: Language Selector (EN | ID) & Heart Contact Button (Always visible on all screen sizes) */}
+        <div className="flex items-center gap-2 sm:gap-3 px-2 sm:px-3 md:px-4 shrink-0 bg-white z-20">
           {/* Interactive Language Selector (EN | ID) */}
           <div className="flex items-center border-2 border-black rounded-md overflow-hidden bg-white shadow-xs text-xs font-black">
             <button
@@ -146,25 +146,14 @@ export default function Navbar() {
             </button>
           </div>
 
-          {/* Badge: EM only */}
-          <div className="hidden xs:flex w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-neutral-100 border border-neutral-300 items-center justify-center text-[10px] sm:text-[11px] font-bold text-neutral-700 select-none">
-            EM
-          </div>
-
           {/* Heart Contact Pill Button */}
-          <a
-            href="#contact"
-            onClick={(e) => {
-              if (pathname === "/") {
-                e.preventDefault();
-                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-              }
-            }}
-            className="ml-1 px-3 sm:px-3.5 py-1.5 rounded-full border-2 border-black bg-white hover:bg-black hover:text-white text-black font-extrabold text-[11px] sm:text-xs tracking-wider flex items-center gap-1.5 transition-colors shadow-[1px_1px_0px_#000] cursor-pointer shrink-0"
+          <Link
+            href="/contact"
+            className="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full border-2 border-black bg-white hover:bg-black hover:text-white text-black font-black text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors shadow-[1px_1px_0px_#000] cursor-pointer shrink-0"
           >
-            <Heart className="w-3.5 h-3.5 fill-current text-rose-500" />
+            <Heart className="w-3.5 h-3.5 fill-current text-rose-500 shrink-0" />
             <span>{t("Contact", "Kontak")}</span>
-          </a>
+          </Link>
         </div>
       </div>
     </header>

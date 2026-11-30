@@ -327,10 +327,10 @@ export default function SnakeGame({ soundEnabled }: SnakeProps) {
               <div className="bg-white border-2 border-black p-5 text-center shadow-[6px_6px_0px_#000]">
                 <Skull className="w-9 h-9 text-[#E11D5A] mx-auto mb-1 stroke-[2.5]" />
                 <h4 className="font-mono text-base font-black text-[#E11D5A] mb-1">
-                  TABRAKAN! GAME OVER
+                  {t("COLLISION! GAME OVER", "TABRAKAN! GAME OVER")}
                 </h4>
                 <p className="font-mono text-xs font-bold text-neutral-700 mb-3">
-                  SKOR KAMU: {score}
+                  {t("YOUR SCORE: ", "SKOR KAMU: ")}{score}
                 </p>
                 <button
                   type="button"
@@ -338,7 +338,7 @@ export default function SnakeGame({ soundEnabled }: SnakeProps) {
                   className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#00C2FF] text-black font-mono text-xs font-black border-2 border-black shadow-[2px_2px_0px_#000] cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  <span>{t("MAIN LAGI", "MAIN LAGI")}</span>
+                  <span>{t("PLAY AGAIN", "MAIN LAGI")}</span>
                 </button>
               </div>
             </motion.div>

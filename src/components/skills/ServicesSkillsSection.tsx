@@ -3,6 +3,7 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ModularSubheading } from "@/components/ui/ModularTypography";
+import { useLanguage } from "@/context/LanguageContext";
 
 /**
  * 1:1 Fan / Kipas Geometris Universal dengan kustom warna ray
@@ -62,6 +63,7 @@ function FolderTabItem({
 
 export default function ServicesSkillsSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const { t } = useLanguage();
 
   // Animasi Rotasi Berdasarkan Scroll
   const { scrollYProgress } = useScroll({
@@ -141,7 +143,10 @@ export default function ServicesSkillsSection() {
             </div>
 
             <p className="relative z-10 text-[15px] sm:text-[17px] text-neutral-900 font-medium max-w-lg leading-snug select-none">
-              Membangun antarmuka web modern dengan React, Next.js, TypeScript, Tailwind CSS, serta animasi interaktif 60fps yang responsif dan terstruktur.
+              {t(
+                "Crafting modern web interfaces with React, Next.js, TypeScript, Tailwind CSS, and structured 60fps responsive interactive animations.",
+                "Membangun antarmuka web modern dengan React, Next.js, TypeScript, Tailwind CSS, serta animasi interaktif 60fps yang responsif dan terstruktur."
+              )}
             </p>
           </div>
 
@@ -223,7 +228,10 @@ export default function ServicesSkillsSection() {
             </div>
 
             <p className="relative z-10 text-[15px] sm:text-[17px] text-neutral-900 font-medium max-w-lg leading-snug select-none">
-              Merancang arsitektur server-side scalable, RESTful API, integrasi model Gemini API dengan mekanisme fail-safe, serta manajemen middleware & error handling.
+              {t(
+                "Designing scalable server-side architectures, RESTful APIs, Gemini API integrations with fail-safe fallbacks, and resilient middleware handling.",
+                "Merancang arsitektur server-side scalable, RESTful API, integrasi model Gemini API dengan mekanisme fail-safe, serta manajemen middleware & error handling."
+              )}
             </p>
           </div>
 
@@ -329,7 +337,10 @@ export default function ServicesSkillsSection() {
             </div>
 
             <p className="relative z-10 text-[15px] sm:text-[17px] text-neutral-900 font-medium max-w-lg leading-snug select-none">
-              Perancangan skema relasional, optimasi query, integritas data, dan penerapan secure coding sesuai standar Google Network Security Specialization.
+              {t(
+                "Relational schema design, query optimization, data integrity, and defensive secure coding based on Google Network Security Specialization.",
+                "Perancangan skema relasional, optimasi query, integritas data, dan penerapan secure coding sesuai standar Google Network Security Specialization."
+              )}
             </p>
           </div>
 
@@ -435,7 +446,10 @@ export default function ServicesSkillsSection() {
             </div>
 
             <p className="relative z-10 text-[15px] sm:text-[17px] text-neutral-900 font-medium max-w-lg leading-snug select-none">
-              Workflow kontainerisasi Docker, deployment cloud Vercel, Git collaboration, serta kepemimpinan tim dan pemecahan masalah analitis di CCI Telkom.
+              {t(
+                "Docker containerization workflows, Vercel cloud deployments, Git collaboration, and technical leadership with analytical problem-solving at CCI Telkom.",
+                "Workflow kontainerisasi Docker, deployment cloud Vercel, Git collaboration, serta kepemimpinan tim dan pemecahan masalah analitis di CCI Telkom."
+              )}
             </p>
           </div>
 

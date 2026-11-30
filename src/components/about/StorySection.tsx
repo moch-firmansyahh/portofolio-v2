@@ -67,7 +67,7 @@ const StorySection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
                   style={{ fontFamily: "var(--font-caveat), cursive" }}
                   className="text-2xl sm:text-3xl font-bold text-neutral-800 leading-tight select-none rotate-[-4deg]"
                 >
-                  solve first, code later.
+                  {t("solve first, code later.", "pahami dulu, baru koding.")}
                 </span>
               </div>
             </div>
@@ -80,7 +80,7 @@ const StorySection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
                   style={{ fontFamily: "var(--font-caveat), cursive" }}
                   className="text-2xl sm:text-3xl font-bold text-neutral-800 leading-tight select-none rotate-[-3deg]"
                 >
-                  secure by design!
+                  {t("secure by design!", "aman sejak perancangan!")}
                 </span>
                 <svg viewBox="0 0 64 26" className="w-14 h-7 text-neutral-800 shrink-0 fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M 4 18 C 22 16, 42 10, 58 4" />
@@ -148,7 +148,7 @@ const StorySection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
                   style={{ fontFamily: "var(--font-caveat), cursive" }}
                   className="text-2xl sm:text-3xl font-bold text-neutral-800 leading-tight select-none rotate-[-4deg]"
                 >
-                  we, not me.
+                  {t("we, not me.", "kolaborasi, bukan ego.")}
                 </span>
               </div>
             </div>
@@ -161,7 +161,7 @@ const StorySection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
                   style={{ fontFamily: "var(--font-caveat), cursive" }}
                   className="text-2xl sm:text-3xl font-bold text-neutral-800 leading-tight select-none rotate-[-2deg]"
                 >
-                  details build trust.
+                  {t("details build trust.", "detail ciptakan rasa percaya.")}
                 </span>
                 <svg viewBox="0 0 64 26" className="w-14 h-7 text-neutral-800 shrink-0 fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M 4 18 C 22 16, 42 10, 58 4" />

@@ -18,18 +18,18 @@ export default function Preloader() {
     async function runTypewriter() {
       await sleep(250); // initial brief pause
 
-      // 1. Type "Hey there!"
-      const phrase1 = "Hey there!";
+      // 1. Type "Hey There!"
+      const phrase1 = "Hey There!";
       for (let i = 1; i <= phrase1.length; i++) {
         if (isCancelled) return;
         setDisplayText(phrase1.substring(0, i));
         await sleep(55);
       }
 
-      // Pause on "Hey there!"
+      // Pause on "Hey There!"
       await sleep(750);
 
-      // 2. Delete "Hey there!"
+      // 2. Delete "Hey There!"
       for (let i = phrase1.length; i >= 0; i--) {
         if (isCancelled) return;
         setDisplayText(phrase1.substring(0, i));
@@ -81,15 +81,15 @@ export default function Preloader() {
             backgroundPosition: "top center",
           }}
         >
-          {/* Cyan Speech Bubble 1:1 with Image 2 */}
+          {/* Cyan Speech Bubble 1:1 with Image 2 (Dynamically hugs and shrinks with the typed text) */}
           <motion.div
             initial={{ scale: 0.85, opacity: 0, y: 10 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 1.1, opacity: 0 }}
             transition={{ type: "spring", stiffness: 400, damping: 25 }}
-            className="relative px-8 py-5 sm:px-10 sm:py-6 bg-[#00C2FF] rounded-2xl rounded-tl-xs border-[2.5px] border-black shadow-[4px_4px_0px_#000] flex items-center justify-center min-w-[240px] sm:min-w-[280px]"
+            className="relative px-7 py-4 sm:px-9 sm:py-5 bg-[#00C2FF] rounded-2xl rounded-tl-xs border-[2.5px] border-black shadow-[4px_4px_0px_#000] inline-flex items-center justify-center w-fit max-w-[90vw] min-h-[64px] sm:min-h-[76px] whitespace-nowrap"
           >
-            <span className="font-sans font-extrabold text-2xl sm:text-3xl md:text-4xl text-black tracking-tight flex items-center">
+            <span className="font-sans font-extrabold text-2xl sm:text-3xl md:text-4xl text-black tracking-tight inline-flex items-center">
               {displayText || "\u00A0"}
               <span className="inline-block w-[3px] h-7 sm:h-9 bg-black ml-1.5 animate-pulse align-middle" />
             </span>

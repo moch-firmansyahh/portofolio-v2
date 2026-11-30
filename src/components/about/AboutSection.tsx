@@ -64,9 +64,9 @@ export default function AboutSection() {
 
   // Vertical Navigation Tabs Configuration
   const dockTabs = [
-    { id: "bio" as const, label: "BIO", Icon: BioNavIcon },
-    { id: "story" as const, label: "STORY", Icon: StoryNavIcon },
-    { id: "experience" as const, label: "EXPERIENCE", Icon: ExperienceNavIcon },
+    { id: "bio" as const, labelEn: "BIO", labelId: "BIO", Icon: BioNavIcon },
+    { id: "story" as const, labelEn: "STORY", labelId: "CERITA", Icon: StoryNavIcon },
+    { id: "experience" as const, labelEn: "EXPERIENCE", labelId: "PENGALAMAN", Icon: ExperienceNavIcon },
   ];
 
   const activeTabData =
@@ -117,7 +117,7 @@ export default function AboutSection() {
 
   return (
     <div className="relative w-full selection:bg-neutral-900 selection:text-white pt-8 sm:pt-12 pb-16 sm:pb-24">
-      {/* ─── Floating Vertical Navigation Dock: In-Place Centered Dynamic Island ─── */}
+      {/* ─── Floating Vertical Navigation Dock: In-Place Centered Dynamic Island (Desktop & Tablet) ─── */}
       <motion.aside
         animate={{
           opacity: isDockVisible ? 1 : 0,
@@ -125,7 +125,7 @@ export default function AboutSection() {
           pointerEvents: isDockVisible ? "auto" : "none",
         }}
         transition={{ duration: 0.25 }}
-        className="fixed left-3 sm:left-6 md:left-8 top-1/2 -translate-y-1/2 z-40 select-none"
+        className="hidden md:block fixed left-3 sm:left-6 md:left-8 top-1/2 -translate-y-1/2 z-40 select-none"
       >
         <motion.div
           onMouseEnter={() => setIsDockHovered(true)}
@@ -175,7 +175,7 @@ export default function AboutSection() {
                             : "text-[10px] sm:text-[11px] tracking-wider"
                         } font-black uppercase whitespace-nowrap`}
                       >
-                        {t(tab.label, tab.label)}
+                        {t(tab.labelEn, tab.labelId)}
                       </span>
                     </button>
                   );
@@ -231,7 +231,7 @@ export default function AboutSection() {
                             : "text-[10px] sm:text-[11px] tracking-wider"
                         } font-black uppercase whitespace-nowrap text-white`}
                       >
-                        {t(activeTabData.label, activeTabData.label)}
+                        {t(activeTabData.labelEn, activeTabData.labelId)}
                       </span>
                     </motion.div>
                   </AnimatePresence>
@@ -241,6 +241,38 @@ export default function AboutSection() {
           </AnimatePresence>
         </motion.div>
       </motion.aside>
+
+      {/* ─── Mobile Horizontal Floating Navigation Capsule (Only on mobile < md) ─── */}
+      <AnimatePresence>
+        {isDockVisible && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            className="md:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 select-none max-w-[92vw]"
+          >
+            <div className="flex items-center gap-1 p-1 bg-white/95 backdrop-blur-md border-2 border-black rounded-full shadow-[3px_3px_0px_#000]">
+              {dockTabs.map((tab) => {
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => scrollTo(tab.id)}
+                    className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 font-mono text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer ${
+                      isActive
+                        ? "bg-black text-white shadow-xs"
+                        : "text-neutral-700 hover:text-black hover:bg-neutral-100"
+                    }`}
+                  >
+                    <tab.Icon className="w-3 h-3 shrink-0" />
+                    <span>{t(tab.labelEn, tab.labelId)}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* ─── Main Content Canvas ─── */}
       <div className="relative z-10 max-w-4xl mx-auto px-4 pl-24 sm:pl-32 md:pl-36 lg:px-8 flex flex-col gap-24 md:gap-32">

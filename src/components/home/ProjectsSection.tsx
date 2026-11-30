@@ -135,8 +135,8 @@ export default function ProjectsSection() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="font-flux text-center text-5xl font-bold uppercase leading-[0.88] tracking-[-0.03em] text-neutral-900 sm:text-7xl md:text-8xl lg:text-[clamp(5rem,7.5vw,10.5rem)]"
         >
-          <span className="block">Featured</span>
-          <span className="block">Projects</span>
+          <span className="block">{t("Featured", "Proyek")}</span>
+          <span className="block">{t("Projects", "Unggulan")}</span>
         </motion.h2>
 
         {/* Sticky note */}
@@ -213,7 +213,7 @@ export default function ProjectsSection() {
                 <span
                   className={`${MONO} whitespace-nowrap text-[0.85em] font-medium tracking-wide`}
                 >
-                  <span className="hidden sm:inline">PROJECT </span>
+                  <span className="hidden sm:inline">{t("PROJECT ", "PROYEK ")}</span>
                   {projectNumber}
                 </span>
               </div>

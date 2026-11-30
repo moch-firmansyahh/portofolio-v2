@@ -291,14 +291,14 @@ export default function BrickBreakerGame({ soundEnabled }: BrickProps) {
         <div className="flex items-center gap-2.5 font-mono text-xs font-black select-none">
           <div className="flex items-center gap-1 px-3 py-1.5 bg-red-100 border-2 border-black shadow-[2px_2px_0px_#000]">
             <Heart className="w-3.5 h-3.5 text-red-600 fill-current" />
-            <span>LIVES: {lives}</span>
+            <span>{t("LIVES: ", "NYAWA: ")}{lives}</span>
           </div>
           <div className="px-3 py-1.5 bg-[#FFF275] border-2 border-black shadow-[2px_2px_0px_#000]">
-            SCORE: {score}
+            {t("SCORE: ", "SKOR: ")}{score}
           </div>
           <div className="flex items-center gap-1 px-3 py-1.5 bg-[#10B981]/20 text-neutral-900 border-2 border-black shadow-[2px_2px_0px_#000]">
             <Trophy className="w-3.5 h-3.5 text-[#10B981]" />
-            <span>BEST: {highScore}</span>
+            <span>{t("BEST: ", "REKOR: ")}{highScore}</span>
           </div>
           <motion.button
             onClick={startGame}
@@ -397,7 +397,7 @@ export default function BrickBreakerGame({ soundEnabled }: BrickProps) {
                 GAME OVER!
               </h4>
               <p className="font-mono text-xs font-bold text-neutral-800 mb-3">
-                FINAL SCORE: {score}
+                {t("FINAL SCORE: ", "SKOR AKHIR: ")}{score}
               </p>
               <button
                 type="button"
@@ -405,7 +405,7 @@ export default function BrickBreakerGame({ soundEnabled }: BrickProps) {
                 className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#00C2FF] text-black font-mono text-xs font-black border-2 border-black shadow-[2px_2px_0px_#000] cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>{t("COBA LAGI", "COBA LAGI")}</span>
+                <span>{t("TRY AGAIN", "COBA LAGI")}</span>
               </button>
             </div>
           </div>
@@ -417,10 +417,10 @@ export default function BrickBreakerGame({ soundEnabled }: BrickProps) {
             <div className="bg-[#FFF275] border-2 border-black p-5 text-center shadow-[6px_6px_0px_#000]">
               <Trophy className="w-9 h-9 text-neutral-900 mx-auto mb-1 stroke-[2.5]" />
               <h4 className="font-mono text-base font-black text-neutral-900 mb-1">
-                HEBAT! SEMUA BALOK HANCUR!
+                {t("AWESOME! ALL BRICKS CLEARED!", "HEBAT! SEMUA BALOK HANCUR!")}
               </h4>
               <p className="font-mono text-xs font-bold text-neutral-800 mb-3">
-                TOTAL SCORE: {score}
+                {t("TOTAL SCORE: ", "TOTAL SKOR: ")}{score}
               </p>
               <button
                 type="button"
@@ -428,7 +428,7 @@ export default function BrickBreakerGame({ soundEnabled }: BrickProps) {
                 className="inline-flex items-center gap-1.5 px-4 py-2 bg-neutral-900 text-white font-mono text-xs font-black border-2 border-black shadow-[2px_2px_0px_#00C2FF] cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>{t("MAIN LAGI", "MAIN LAGI")}</span>
+                <span>{t("PLAY AGAIN", "MAIN LAGI")}</span>
               </button>
             </div>
           </div>

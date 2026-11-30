@@ -77,6 +77,7 @@ export const metadata: Metadata = {
 
 import GlobalCursor from "@/components/effects/GlobalCursor";
 import Preloader from "@/components/layout/Preloader";
+import { LanguageProvider } from "@/context/LanguageContext";
 
 export default function RootLayout({
   children,
@@ -85,10 +86,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className={`${inter.variable} ${dmMono.variable} ${justMe.variable} ${flux.variable}`}>
-      <body className="min-h-screen bg-white text-[#111212] font-sans antialiased selection:bg-[#F7EAE5] selection:text-[#B5654A]">
-        <Preloader />
-        <GlobalCursor />
-        {children}
+      <body className="min-h-screen bg-white text-[#111212] font-sans antialiased selection:bg-[#F7EAE5] selection:text-[#B5654A] overflow-x-hidden w-full relative">
+        <LanguageProvider>
+          <Preloader />
+          <GlobalCursor />
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );

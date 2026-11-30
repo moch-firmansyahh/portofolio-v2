@@ -9,6 +9,7 @@ export interface Project {
   tags: string[];
   metrics?: string;
   year: string;
+  date?: string;
   demoUrl: string;
   githubUrl: string;
   highlights?: string[];

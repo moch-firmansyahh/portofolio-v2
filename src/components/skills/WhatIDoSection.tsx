@@ -164,25 +164,24 @@ function RightIcon({ className = "w-full h-full" }: { className?: string }) {
 
 /**
  * Color Themes for "satset" instant switching:
- * Exact authentic palette from Nudge Folio.
+ * Exact authentic palette from Nudge Folio (starting with Warm Yellow from user's reference).
  */
 const COLOR_THEMES = [
-  { bg: "#A1DFC5", icon: "#2FBC81" }, // Mint green (sesuai referensi gambar user)
-  { bg: "#A4E5F8", icon: "#36C5F0" }, // Soft Cyan
+  { bg: "#F5DDA1", icon: "#ECB22E" }, // Warm Yellow (matches reference)
   { bg: "#FABED1", icon: "#E01E5A" }, // Soft Pink
-  { bg: "#F5DDA1", icon: "#ECB22E" }, // Warm Yellow
-  { bg: "#D5CCFF", icon: "#7C5CFC" }, // Soft Lavender
+  { bg: "#A1DFC5", icon: "#2EB47D" }, // Mint green
+  { bg: "#A4E5F8", icon: "#36C5F0" }, // Soft Cyan
 ];
 
 export default function WhatIDoSection() {
   const { t } = useLanguage();
   const [themeIndex, setThemeIndex] = useState(0);
 
-  // Satset: langsung berganti warna per detik tanpa transisi lambat
+  // Synchronized with the 1.5s 180-degree flip animation
   useEffect(() => {
     const timer = setInterval(() => {
       setThemeIndex((prev) => (prev + 1) % COLOR_THEMES.length);
-    }, 650);
+    }, 1500);
     return () => clearInterval(timer);
   }, []);
 
@@ -203,76 +202,93 @@ export default function WhatIDoSection() {
           transition={{ duration: 0.5 }}
           className="flex justify-center mb-0 sm:mb-1"
         >
-          <h1 className="font-flux text-6xl sm:text-7xl md:text-8xl lg:text-[120px] text-neutral-900 leading-[0.8] tracking-[-3px] uppercase select-none text-center">
+          <h1 className="font-flux text-[68px] sm:text-[96px] md:text-[120px] lg:text-[150px] font-black text-[#111212] leading-[0.8] tracking-[-0.025em] uppercase select-none text-center">
             WHAT
           </h1>
         </motion.div>
 
-        {/* Center: "I DO" Banner dengan 4 kotak pojok ala Figma dan ukuran pas 1:1 Nudge */}
+        {/* Center: "I DO" Banner 100% 1:1 identical with Nudge Folio Services banner */}
         <div
           style={{
             backgroundColor: currentTheme.bg,
             color: currentTheme.icon,
           }}
-          className="relative inline-flex items-center justify-center w-fit max-w-[95vw] px-6 sm:px-8 md:px-11 lg:px-14 py-4 sm:py-5 md:py-6 lg:py-7 gap-5 sm:gap-8 md:gap-11 lg:gap-14 select-none transition-none shadow-none"
+          className="relative inline-flex items-center justify-center w-fit max-w-[95vw] px-4 sm:px-4 md:px-4 pt-4 pb-1 gap-4 sm:gap-6 md:gap-8 lg:gap-10 select-none transition-none shadow-none border-0 rounded-none"
         >
-          {/* 4 Corner Square Handles (ala Figma / 1:1 Nudge 16px x 16px) */}
-          <div
-            style={{ backgroundColor: currentTheme.bg }}
-            className="w-3.5 h-3.5 sm:w-4 sm:h-4 border border-black absolute -top-1.5 -left-1.5 sm:-top-2 sm:-left-2 z-20 pointer-events-none"
-          />
-          <div
-            style={{ backgroundColor: currentTheme.bg }}
-            className="w-3.5 h-3.5 sm:w-4 sm:h-4 border border-black absolute -top-1.5 -right-1.5 sm:-top-2 sm:-right-2 z-20 pointer-events-none"
-          />
-          <div
-            style={{ backgroundColor: currentTheme.bg }}
-            className="w-3.5 h-3.5 sm:w-4 sm:h-4 border border-black absolute -bottom-1.5 -left-1.5 sm:-bottom-2 sm:-left-2 z-20 pointer-events-none"
-          />
-          <div
-            style={{ backgroundColor: currentTheme.bg }}
-            className="w-3.5 h-3.5 sm:w-4 sm:h-4 border border-black absolute -bottom-1.5 -right-1.5 sm:-bottom-2 sm:-right-2 z-20 pointer-events-none"
-          />
+          {/* 4 Corner Square Handles (1:1 with Nudge Folio .framer-1xrkkye, 16px x 16px with 2px border and centered on corners via -inset-2) */}
+          <div className="absolute -inset-2 z-20 pointer-events-none">
+            <div
+              style={{ backgroundColor: currentTheme.bg }}
+              className="w-4 h-4 border-2 border-[#111212] absolute top-0 left-0 aspect-square"
+            />
+            <div
+              style={{ backgroundColor: currentTheme.bg }}
+              className="w-4 h-4 border-2 border-[#111212] absolute top-0 right-0 aspect-square"
+            />
+            <div
+              style={{ backgroundColor: currentTheme.bg }}
+              className="w-4 h-4 border-2 border-[#111212] absolute bottom-0 left-0 aspect-square"
+            />
+            <div
+              style={{ backgroundColor: currentTheme.bg }}
+              className="w-4 h-4 border-2 border-[#111212] absolute bottom-0 right-0 aspect-square"
+            />
+          </div>
 
-          {/* Left Icon: Muter continuous clockwise - diperbesar & tetap aman tidak keluar kotak saat berputar */}
-          <motion.div
-            animate={{
-              rotate: 360,
-            }}
-            transition={{
-              repeat: Infinity,
-              duration: 5,
-              ease: "linear",
-            }}
-            className="w-[50px] h-[50px] sm:w-[64px] sm:h-[64px] md:w-[80px] md:h-[80px] lg:w-[94px] lg:h-[94px] shrink-0 flex items-center justify-center origin-center"
-          >
-            <LeftIcon className="w-full h-full" />
-          </motion.div>
+          {/* Left Icon (1:1 with Nudge Folio .framer-1lynydy):
+              Outer container has padding-bottom 16px for optical baseline centering with 150px text.
+              Motion div animates 0->180->360 rotate and 100%->60%->100% height without any affine shear. */}
+          <div className="shrink-0 flex items-center justify-center pb-2 sm:pb-3 md:pb-4 relative">
+            <div className="w-[54px] h-[54px] sm:w-[70px] sm:h-[70px] md:w-[86px] md:h-[86px] lg:w-[100px] lg:h-[100px] aspect-square relative">
+              <motion.div
+                animate={{
+                  rotate: [0, 180, 360],
+                  height: ["100%", "60%", "100%", "60%", "100%"],
+                }}
+                transition={{
+                  rotate: { repeat: Infinity, duration: 3, ease: [0.45, 0, 0.55, 1] },
+                  height: { repeat: Infinity, duration: 3, times: [0, 0.25, 0.5, 0.75, 1], ease: [0.45, 0, 0.55, 1] },
+                }}
+                className="absolute inset-0 m-auto w-full flex items-center justify-center will-change-transform"
+              >
+                <LeftIcon className="w-full h-full" />
+              </motion.div>
+            </div>
+          </div>
 
-          {/* Centered Typography: "I DO" as one unified centered block */}
-          <div className="shrink-0 flex items-center justify-center gap-3 sm:gap-4 md:gap-5">
-            <span className="font-flux text-6xl sm:text-7xl md:text-8xl lg:text-[120px] text-neutral-900 leading-[0.8] tracking-[-3px] uppercase select-none text-center">
-              I
-            </span>
-            <span className="font-flux text-6xl sm:text-7xl md:text-8xl lg:text-[120px] text-neutral-900 leading-[0.8] tracking-[-3px] uppercase select-none text-center">
-              DO
+          {/* Letter "I" (1:1 with Nudge Folio .framer-1m6qpaw) */}
+          <div className="shrink-0 flex items-center justify-center">
+            <span className="font-flux text-[68px] sm:text-[96px] md:text-[120px] lg:text-[150px] font-black text-[#111212] leading-[0.8] tracking-[-0.025em] uppercase select-none text-center">
+              i
             </span>
           </div>
 
-          {/* Right Icon: Muter counter-clockwise continuous - diperbesar & tetap aman tidak keluar kotak saat berputar */}
-          <motion.div
-            animate={{
-              rotate: -360,
-            }}
-            transition={{
-              repeat: Infinity,
-              duration: 5,
-              ease: "linear",
-            }}
-            className="w-[50px] h-[50px] sm:w-[64px] sm:h-[64px] md:w-[80px] md:h-[80px] lg:w-[94px] lg:h-[94px] shrink-0 flex items-center justify-center origin-center"
-          >
-            <RightIcon className="w-full h-full" />
-          </motion.div>
+          {/* Word "DO" (1:1 with Nudge Folio .framer-41cv83) */}
+          <div className="shrink-0 flex items-center justify-center">
+            <span className="font-flux text-[68px] sm:text-[96px] md:text-[120px] lg:text-[150px] font-black text-[#111212] leading-[0.8] tracking-[-0.025em] uppercase select-none text-center">
+              do
+            </span>
+          </div>
+
+          {/* Right Icon (1:1 with Nudge Folio .framer-rc3cpf):
+              Counter-clockwise rotation 0 -> -180 -> -360 and matching 100%->60%->100% height dip */}
+          <div className="shrink-0 flex items-center justify-center pb-2 sm:pb-3 md:pb-4 relative">
+            <div className="w-[54px] h-[54px] sm:w-[70px] sm:h-[70px] md:w-[86px] md:h-[86px] lg:w-[100px] lg:h-[100px] aspect-square relative">
+              <motion.div
+                animate={{
+                  rotate: [0, -180, -360],
+                  height: ["100%", "60%", "100%", "60%", "100%"],
+                }}
+                transition={{
+                  rotate: { repeat: Infinity, duration: 3, ease: [0.45, 0, 0.55, 1] },
+                  height: { repeat: Infinity, duration: 3, times: [0, 0.25, 0.5, 0.75, 1], ease: [0.45, 0, 0.55, 1] },
+                }}
+                className="absolute inset-0 m-auto w-full flex items-center justify-center will-change-transform"
+              >
+                <RightIcon className="w-full h-full" />
+              </motion.div>
+            </div>
+          </div>
         </div>
 
         {/* Description Bio */}

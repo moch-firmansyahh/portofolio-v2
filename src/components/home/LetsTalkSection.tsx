@@ -315,7 +315,7 @@ export default function LetsTalkSection() {
               className="w-full"
             >
               <h2 className="font-flux text-5xl sm:text-6xl md:text-7xl lg:text-[84px] leading-[0.88] tracking-[-0.03em] text-neutral-900 uppercase">
-                LET&apos;S TALK
+                {t("LET'S TALK", "MARI BICARA")}
               </h2>
             </motion.div>
 
