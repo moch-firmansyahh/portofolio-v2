@@ -7,7 +7,7 @@ import ExperienceTimelineSection from "@/components/experience/ExperienceTimelin
 import ExperienceStickers from "@/components/experience/ExperienceStickers";
 import LetsTalkSection from "@/components/home/LetsTalkSection";
 import ContactSection from "@/components/home/ContactSection";
-import { getExperiences } from "@/services/portfolio";
+import { getExperiencesServer } from "@/services/portfolioServer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function ExperiencePage() {
-  const experiences = await getExperiences();
+  const experiences = await getExperiencesServer();
 
   return (
     <SmoothScroll>
@@ -30,8 +30,8 @@ export default async function ExperiencePage() {
 
         {/* Main Experience Content Flow */}
         <main className="flex-1 flex flex-col bg-transparent">
-          {/* 1. Hero with 1:1 Modular Typography, Cute Mascot & Draggable Sticky */}
-          <ExperienceHeroSection />
+          {/* 1. Hero with 1:1 Modular Typography & Interactive Metro Career Jump Bar */}
+          <ExperienceHeroSection experiences={experiences} />
 
           {/* 2. Interactive Metro / Blueprint Circuit Roadmap with Filters & Secret Dev Logs */}
           <ExperienceTimelineSection initialExperiences={experiences} />

@@ -5,7 +5,7 @@ import Footer from "@/components/layout/Footer";
 import ContactHeroSection from "@/components/contact/ContactHeroSection";
 import ContactFormSection from "@/components/contact/ContactFormSection";
 import ContactFAQSection from "@/components/contact/ContactFAQSection";
-import { getProfile } from "@/services/portfolio";
+import { getProfileServer } from "@/services/portfolioServer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function ContactPage() {
-  const profile = await getProfile();
+  const profile = await getProfileServer();
 
   return (
     <SmoothScroll>
@@ -29,12 +29,11 @@ export default async function ContactPage() {
         {/* Main Content Area */}
         <main className="flex-1 flex flex-col bg-transparent">
           {/* 1. Contact Hero with 1:1 Vector Typography, Live Clock & Direct Email Pill */}
-          <ContactHeroSection />
+          <ContactHeroSection userEmail={profile.email} />
 
           {/* 2. Interactive Transmission Dispatch Form & Channel Terminal */}
           <ContactFormSection
             userEmail={profile.email}
-            userPhone={profile.phone}
             githubUrl={profile.socialLinks?.github}
             linkedinUrl={profile.socialLinks?.linkedin}
             instagramUrl={profile.socialLinks?.instagram}

@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   ),
   title: "Moch. Firmansyah — Portfolio",
   description:
-    "Portfolio of Moch. Firmansyah — Frontend Developer & Security Enthusiast specializing in React, Next.js, TypeScript, Tailwind CSS, and secure web architectures.",
+    "Portfolio of Moch. Firmansyah — Full Stack Developer & Security Enthusiast specializing in React, Next.js, TypeScript, Node.js, Tailwind CSS, and secure web architectures.",
   icons: {
     icon: [
       { url: "/icon.jpg" },
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   },
   keywords: [
     "Moch. Firmansyah",
-    "Frontend Developer",
+    "Full Stack Developer",
     "Cyber Security Enthusiast",
     "React Developer",
     "Next.js Portfolio",
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Moch. Firmansyah — Portfolio",
     description:
-      "Frontend Developer & Security Enthusiast crafting refined, secure web applications.",
+      "Full Stack Developer & Security Enthusiast crafting refined, scalable, and secure web applications.",
   },
 };
 

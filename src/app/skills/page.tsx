@@ -1,6 +1,7 @@
 import SmoothScroll from "@/components/effects/SmoothScroll";
 import Navbar from "@/components/layout/Navbar";
 import MeasurementRuler from "@/components/layout/MeasurementRuler";
+import Footer from "@/components/layout/Footer";
 import WhatIDoSection from "@/components/skills/WhatIDoSection";
 import ServicesSkillsSection from "@/components/skills/ServicesSkillsSection";
 import CoreCapabilitiesSection from "@/components/skills/CoreCapabilitiesSection";
@@ -39,8 +40,8 @@ export default function SkillsPage() {
           <ContactSection />
         </main>
 
-        {/* Bottom Ruler Footer */}
-        <MeasurementRuler position="bottom" />
+        {/* Footer */}
+        <Footer />
       </div>
     </SmoothScroll>
   );

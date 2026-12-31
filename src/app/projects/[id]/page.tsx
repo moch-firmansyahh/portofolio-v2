@@ -7,7 +7,10 @@ import Footer from "@/components/layout/Footer";
 import LetsTalkSection from "@/components/home/LetsTalkSection";
 import ContactSection from "@/components/home/ContactSection";
 import CaseStudyClient from "@/components/projects/CaseStudyClient";
-import { getProjectById, getProjects } from "@/services/portfolio";
+import {
+  getProjectByIdServer,
+  getProjectsServer,
+} from "@/services/portfolioServer";
 
 export const dynamic = "force-dynamic";
 export const dynamicParams = true;
@@ -19,7 +22,7 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const project = await getProjectById(id);
+  const project = await getProjectByIdServer(id);
 
   if (!project) {
     return {
@@ -35,13 +38,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectDetailPage({ params }: Props) {
   const { id } = await params;
-  const project = await getProjectById(id);
+  const project = await getProjectByIdServer(id);
 
   if (!project) {
     notFound();
   }
 
-  const allProjects = await getProjects();
+  const allProjects = await getProjectsServer();
   const otherProjects = allProjects.filter((p) => p.id !== project.id);
 
   return (

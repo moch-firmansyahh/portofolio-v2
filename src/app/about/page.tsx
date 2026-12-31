@@ -3,8 +3,8 @@ import Navbar from "@/components/layout/Navbar";
 import MeasurementRuler from "@/components/layout/MeasurementRuler";
 import Footer from "@/components/layout/Footer";
 import AboutSection from "@/components/about/AboutSection";
-import LetsTalkSection from "@/components/about/LetsTalkSection";
-import ContactSection from "@/components/about/ContactSection";
+import LetsTalkSection from "@/components/home/LetsTalkSection";
+import ContactSection from "@/components/home/ContactSection";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {

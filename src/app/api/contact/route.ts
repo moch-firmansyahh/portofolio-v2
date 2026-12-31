@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { turso } from "@/lib/turso";
 
-// Simple in-memory rate limiter per IP address
-// Menyimpan riwayat timestamp pengiriman untuk tiap IP
 interface RateLimitEntry {
   timestamps: number[];
 }
@@ -10,50 +8,125 @@ interface RateLimitEntry {
 const rateLimitMap = new Map<string, RateLimitEntry>();
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 menit
 const MAX_REQUESTS_PER_WINDOW = 4; // Maksimal 4 pesan per 10 menit per IP
+const MAX_RATE_LIMIT_ENTRIES = 1000;
+const MAX_PAYLOAD_BYTES = 16384; // 16 KB
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function getClientIp(req: NextRequest): string {
+  const vercelForwarded = req.headers
+    .get("x-vercel-forwarded-for")
+    ?.split(",")[0]
+    ?.trim();
+  if (vercelForwarded) return vercelForwarded;
+
+  const realIp = req.headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
+
+  const forwardedFor = req.headers
+    .get("x-forwarded-for")
+    ?.split(",")[0]
+    ?.trim();
+  if (forwardedFor) return forwardedFor;
+
+  const ua = (req.headers.get("user-agent") || "none").slice(0, 48);
+  return `unknown:${ua}`;
+}
+
+function pruneExpiredRateLimits(now: number): void {
+  for (const [key, entry] of rateLimitMap.entries()) {
+    const valid = entry.timestamps.filter(
+      (time) => now - time < RATE_LIMIT_WINDOW_MS
+    );
+    if (valid.length === 0) {
+      rateLimitMap.delete(key);
+    } else if (valid.length !== entry.timestamps.length) {
+      rateLimitMap.set(key, { timestamps: valid });
+    }
+  }
+}
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
-  const entry = rateLimitMap.get(ip) || { timestamps: [] };
+  const existing = rateLimitMap.get(ip);
 
-  // Bersihkan timestamp yang sudah melewati batas window
-  const validTimestamps = entry.timestamps.filter(
-    (time) => now - time < RATE_LIMIT_WINDOW_MS
-  );
-
-  if (validTimestamps.length >= MAX_REQUESTS_PER_WINDOW) {
+  if (existing) {
+    const validTimestamps = existing.timestamps.filter(
+      (time) => now - time < RATE_LIMIT_WINDOW_MS
+    );
+    if (validTimestamps.length >= MAX_REQUESTS_PER_WINDOW) {
+      rateLimitMap.set(ip, { timestamps: validTimestamps });
+      return true;
+    }
+    validTimestamps.push(now);
     rateLimitMap.set(ip, { timestamps: validTimestamps });
-    return true;
+    return false;
   }
 
-  validTimestamps.push(now);
-  rateLimitMap.set(ip, { timestamps: validTimestamps });
+  if (rateLimitMap.size >= MAX_RATE_LIMIT_ENTRIES) {
+    pruneExpiredRateLimits(now);
+    if (rateLimitMap.size >= MAX_RATE_LIMIT_ENTRIES) {
+      const oldestKey = rateLimitMap.keys().next().value;
+      if (oldestKey !== undefined) {
+        rateLimitMap.delete(oldestKey);
+      }
+    }
+  }
+
+  rateLimitMap.set(ip, { timestamps: [now] });
   return false;
 }
 
-// Regex validasi format email standar
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function stripSingleLineControls(value: string): string {
+  return value.replace(/[\u0000-\u001F\u007F]/g, "").trim();
+}
+
+function stripUnsafeMessageControls(value: string): string {
+  return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim();
+}
 
 export async function POST(req: NextRequest) {
   try {
-    // 1. Ekstrak IP klien untuk Rate Limiting
-    const forwarded = req.headers.get("x-forwarded-for");
-    const ip = forwarded ? forwarded.split(",")[0].trim() : "anonymous-client";
+    // 1. Validasi Content-Type dan ukuran payload
+    const contentType = req.headers.get("content-type")?.toLowerCase() || "";
+    if (!contentType.includes("application/json")) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Format Content-Type harus application/json.",
+        },
+        { status: 415 }
+      );
+    }
 
+    const contentLength = Number(req.headers.get("content-length") || 0);
+    if (Number.isFinite(contentLength) && contentLength > MAX_PAYLOAD_BYTES) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Ukuran payload terlalu besar (maksimal 16 KB).",
+        },
+        { status: 413 }
+      );
+    }
+
+    // 2. Ekstrak IP klien untuk Rate Limiting
+    const ip = getClientIp(req);
     if (isRateLimited(ip)) {
       return NextResponse.json(
         {
           success: false,
           error:
-            "Terlalu banyak pesan terkirim dari perangkat Anda. Silakan tunggu beberapa menit sebelum mencoba lagi.",
+            "Too many messages sent. Please wait a few minutes before trying again.",
         },
         { status: 429 }
       );
     }
 
-    // 2. Parse body request
-    let body: Record<string, unknown>;
+    // 3. Parse body request dan pastikan plain object
+    let rawBody: unknown;
     try {
-      body = await req.json();
+      rawBody = await req.json();
     } catch {
       return NextResponse.json(
         { success: false, error: "Payload data tidak valid (format JSON rusak)." },
@@ -61,29 +134,53 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (rawBody === null || typeof rawBody !== "object" || Array.isArray(rawBody)) {
+      return NextResponse.json(
+        { success: false, error: "Payload JSON harus berupa objek." },
+        { status: 400 }
+      );
+    }
+
+    const body = rawBody as Record<string, unknown>;
+    const isEn = body.language === "EN";
+    const msg = (en: string, id: string) => (isEn ? en : id);
+
     const { name, email, subject, message, botField } = body;
 
-    // 3. Honeypot check (mendeteksi spam bot)
+    // 4. Honeypot check (mendeteksi spam bot tanpa mencatat nilai raw)
     if (botField && String(botField).trim().length > 0) {
-      console.warn("🤖 Bot terdeteksi lewat honeypot trap:", { ip, botField });
-      // Beri respons sukses palsu agar bot mengira sukses tapi tidak disimpan ke DB
+      console.warn("Bot detected via honeypot trap:", {
+        ip,
+        botFieldLength: String(botField).trim().length,
+      });
       return NextResponse.json(
-        { success: true, message: "Pesan Anda berhasil diterima." },
+        {
+          success: true,
+          message: msg(
+            "Your message has been received.",
+            "Pesan Anda berhasil diterima."
+          ),
+        },
         { status: 200 }
       );
     }
 
-    // 4. Server-Side Validasi Input
-    const cleanName = typeof name === "string" ? name.trim() : "";
-    const cleanEmail = typeof email === "string" ? email.trim() : "";
-    const cleanSubject = typeof subject === "string" ? subject.trim() : "";
-    const cleanMessage = typeof message === "string" ? message.trim() : "";
+    // 5. Sanitasi & Validasi Server-Side
+    const cleanName = typeof name === "string" ? stripSingleLineControls(name) : "";
+    const cleanEmail = typeof email === "string" ? stripSingleLineControls(email) : "";
+    const cleanSubject =
+      typeof subject === "string" ? stripSingleLineControls(subject) : "";
+    const cleanMessage =
+      typeof message === "string" ? stripUnsafeMessageControls(message) : "";
 
     if (!cleanName || cleanName.length < 2 || cleanName.length > 100) {
       return NextResponse.json(
         {
           success: false,
-          error: "Nama wajib diisi dan memiliki panjang 2 hingga 100 karakter.",
+          error: msg(
+            "Name is required and must be between 2 and 100 characters.",
+            "Nama wajib diisi dan memiliki panjang 2 hingga 100 karakter."
+          ),
         },
         { status: 400 }
       );
@@ -93,7 +190,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: "Alamat email tidak valid. Masukkan format email yang benar.",
+          error: msg(
+            "Invalid email address. Please enter a valid email.",
+            "Alamat email tidak valid. Masukkan format email yang benar."
+          ),
         },
         { status: 400 }
       );
@@ -103,7 +203,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: "Subjek pesan maksimal 150 karakter.",
+          error: msg(
+            "Subject must be at most 150 characters.",
+            "Subjek pesan maksimal 150 karakter."
+          ),
         },
         { status: 400 }
       );
@@ -113,13 +216,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: "Isi pesan wajib diisi dan memiliki panjang 5 hingga 3000 karakter.",
+          error: msg(
+            "Message is required and must be between 5 and 3000 characters.",
+            "Isi pesan wajib diisi dan memiliki panjang 5 hingga 3000 karakter."
+          ),
         },
         { status: 400 }
       );
     }
 
-    // 5. Simpan ke database Turso
+    // 6. Simpan ke database Turso
     try {
       if (!turso) {
         throw new Error("Turso database client is not configured.");
@@ -133,7 +239,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: "Gagal menyimpan pesan ke database. Silakan coba kembali nanti.",
+          error: msg(
+            "Failed to save your message. Please try again later.",
+            "Gagal menyimpan pesan ke database. Silakan coba kembali nanti."
+          ),
         },
         { status: 500 }
       );
@@ -142,7 +251,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         success: true,
-        message: "Pesan Anda berhasil dikirim! Terima kasih telah menghubungi saya.",
+        message: msg(
+          "Your message has been sent! Thank you for reaching out.",
+          "Pesan Anda berhasil dikirim! Terima kasih telah menghubungi saya."
+        ),
       },
       { status: 200 }
     );

@@ -4,7 +4,7 @@ import MeasurementRuler from "@/components/layout/MeasurementRuler";
 import Footer from "@/components/layout/Footer";
 import ProjectsCatalogSection from "@/components/projects/ProjectsCatalogSection";
 import LetsTalkSection from "@/components/home/LetsTalkSection";
-import { getProjects } from "@/services/portfolio";
+import { getProjectsServer } from "@/services/portfolioServer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function ProjectsPage() {
-  const projects = await getProjects();
+  const projects = await getProjectsServer();
 
   return (
     <SmoothScroll>
