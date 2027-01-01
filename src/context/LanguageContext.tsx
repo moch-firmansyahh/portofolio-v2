@@ -1,6 +1,11 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useSyncExternalStore,
+} from "react";
 
 export type Language = "EN" | "ID";
 
@@ -10,6 +15,44 @@ interface LanguageContextType {
   t: (en: string, id: string) => string;
 }
 
+const STORAGE_KEY = "preferred_lang";
+const listeners = new Set<() => void>();
+
+function notifyListeners() {
+  listeners.forEach((listener) => listener());
+}
+
+function subscribe(callback: () => void): () => void {
+  listeners.add(callback);
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === STORAGE_KEY || event.key === null) {
+      callback();
+    }
+  };
+  if (typeof window !== "undefined") {
+    window.addEventListener("storage", handleStorage);
+  }
+  return () => {
+    listeners.delete(callback);
+    if (typeof window !== "undefined") {
+      window.removeEventListener("storage", handleStorage);
+    }
+  };
+}
+
+function getSnapshot(): Language {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved === "ID" ? "ID" : "EN";
+  } catch {
+    return "EN";
+  }
+}
+
+function getServerSnapshot(): Language {
+  return "EN";
+}
+
 const LanguageContext = createContext<LanguageContextType>({
   language: "EN",
   setLanguage: () => {},
@@ -17,26 +60,23 @@ const LanguageContext = createContext<LanguageContextType>({
 });
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("EN");
+  const language = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot
+  );
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("preferred_lang") as Language | null;
-      if (saved === "EN" || saved === "ID") {
-        setLanguageState(saved);
-      }
-    } catch {
-      // ignore
-    }
-  }, []);
+    document.documentElement.lang = language === "ID" ? "id" : "en";
+  }, [language]);
 
   const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
     try {
-      localStorage.setItem("preferred_lang", lang);
+      localStorage.setItem(STORAGE_KEY, lang);
     } catch {
-      // ignore
+      // ignore storage errors
     }
+    notifyListeners();
   };
 
   const t = (en: string, id: string) => {

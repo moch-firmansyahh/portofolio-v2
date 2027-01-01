@@ -8,12 +8,10 @@ import ContactSection from "@/components/home/ContactSection";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Playground & Motion Arcade — Moch. Firmansyah",
+  title: "Playground — Moch. Firmansyah",
   description:
-    "An interactive visual physics arcade powered by Framer Motion gestures, layout transitions, spring physics, and Web Audio API synthesizer mini-games.",
+    "Play classic mini-games in Moch. Firmansyah's interactive playground.",
 };
-
-export const dynamic = "force-dynamic";
 
 export default function PlaygroundPage() {
   return (

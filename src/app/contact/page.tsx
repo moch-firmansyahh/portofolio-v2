@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     "Get in touch with Moch. Firmansyah for web development projects, front-end engineering, full-stack consulting, and collaboration opportunities.",
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function ContactPage() {
   const profile = await getProfileServer();

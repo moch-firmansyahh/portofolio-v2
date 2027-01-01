@@ -43,9 +43,9 @@ const AboutBioSection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement
         className="relative pt-2 sm:pt-6 scroll-mt-24"
         {...props}
       >
-        {/* Top Giant Modular "ABOUT" Typography */}
+        {/* Top Giant Modular "ABOUT" / "TENTANG" Typography */}
         <div className="w-full select-none text-neutral-900 mb-6 sm:mb-8">
-          <ModularTitle text="ABOUT" />
+          <ModularTitle text={t("ABOUT", "TENTANG")} />
         </div>
 
         {/* Figma Canvas Selection Box with Gold Border & Corner Handles */}
@@ -56,9 +56,9 @@ const AboutBioSection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement
           <div className="w-2.5 h-2.5 bg-white border border-[#EAB308] absolute -bottom-1.5 -left-1.5 z-20" />
           <div className="w-2.5 h-2.5 bg-white border border-[#EAB308] absolute -bottom-1.5 -right-1.5 z-20" />
 
-          {/* Canvas Badge: MAIN BIO (1:1 with reference) */}
+          {/* Canvas Badge: MAIN BIO / BIO UTAMA */}
           <div className="absolute -top-3.5 left-4 bg-[#EAB308] text-neutral-950 font-mono text-[11px] font-black px-2.5 py-0.5 tracking-wider uppercase select-none shadow-xs">
-            {t("MAIN BIO", "MAIN BIO")}
+            {t("MAIN BIO", "BIO UTAMA")}
           </div>
 
           {/* 1:1 Headline with Inline Avatar & Glyphs */}
@@ -77,6 +77,7 @@ const AboutBioSection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement
                   src="/about-sketch.png"
                   alt="Portrait"
                   fill
+                  sizes="40px"
                   className="object-cover object-center"
                 />
               </span>{" "}
@@ -111,8 +112,8 @@ const AboutBioSection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement
                 )}
               </p>
 
-              {/* 1:1 Animated "FIRMAN" Cursor Badge (Shifted right, pointing to text without overlapping) */}
-              <div className="hidden sm:block absolute right-0 translate-x-[75%] sm:translate-x-[82%] md:translate-x-[90%] -bottom-2 md:-bottom-3 pointer-events-none">
+              {/* 1:1 Animated "FIRMAN" Cursor Badge (Desktop only to prevent tablet overflow) */}
+              <div className="hidden lg:block absolute right-0 translate-x-[70%] xl:translate-x-[85%] -bottom-2 md:-bottom-3 pointer-events-none">
                 <AnimatedCursorBadge
                   text="FIRMAN"
                   bgColor="#EAB308"
@@ -158,6 +159,7 @@ const AboutBioSection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement
                     src="/about-sketch.png"
                     alt="it's me"
                     fill
+                    sizes="240px"
                     className="object-cover object-top"
                   />
                 </div>

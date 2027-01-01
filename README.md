@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portofolio Moch. Firmansyah (v2)
 
-## Getting start
+Personal portfolio website built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, and **Turso (`@libsql/client`)**, featuring a bilingual **EN / ID** interface and a Soft Figma Editorial visual system.
 
-First, run the development server:
+## Tech Stack
+
+- **Framework:** Next.js 16.3.2 (App Router) & React 19.2.8
+- **Language:** TypeScript 5
+- **Styling:** Tailwind CSS v4 & custom local/Google fonts (`Flux Variable`, `Inter`, `DM Mono`, `Just Me Again Down Here`)
+- **Motion & Scroll:** Framer Motion 13 & Lenis
+- **Icons:** Lucide React
+- **Database:** Turso / libSQL (`@libsql/client`) with static fallback data
+
+## Getting Started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start development server on port 3000 |
+| `npm run build` | Build production bundle |
+| `npm run start` | Run production server |
+| `npm run lint` | Run ESLint across the repository |
 
-## Learn More
+## Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+Configure these variables in `.env.local` (never commit secrets):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `TURSO_DATABASE_URL` — libSQL database URL (server-only)
+- `TURSO_AUTH_TOKEN` — Turso auth token (server-only)
+- `RESEND_API_KEY` — Resend API key for forwarding `/contact` messages to Gmail (server-only)
+- `CONTACT_TO_EMAIL` — Optional recipient email override (defaults to `PERSONAL_INFO.email`)
+- `RESEND_FROM_EMAIL` — Optional sender address (defaults to `Portfolio Contact <onboarding@resend.dev>`)
+- `NEXT_PUBLIC_SITE_URL` — Optional canonical site URL for metadata
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Without Turso env vars, portfolio pages automatically fall back to static data in `src/data/portfolioData.ts`.
 
-## Deploy on Vercel
+## Documentation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Full project context for future updates lives in [`docs/`](./docs/README.md):
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more.
+- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — Routing, folder layout, server/client separation & security headers
+- [`docs/DATA_AND_DATABASE.md`](./docs/DATA_AND_DATABASE.md) — Turso schema, API endpoints & fallback data
+- [`docs/DESIGN_SYSTEM.md`](./docs/DESIGN_SYSTEM.md) — Colors, typography, Figma frames & responsive rules
+- [`docs/UPDATE_GUIDE.md`](./docs/UPDATE_GUIDE.md) — How to update projects, experience, certificates & translations

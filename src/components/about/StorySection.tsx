@@ -28,13 +28,13 @@ const StorySection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
           <div className="w-2.5 h-2.5 bg-white border border-[#E11D5A] absolute -bottom-1.5 -left-1.5 z-20" />
           <div className="w-2.5 h-2.5 bg-white border border-[#E11D5A] absolute -bottom-1.5 -right-1.5 z-20" />
 
-          {/* Selection Tag Badge at Top: WHAT DIVE INTO MY WORK */}
+          {/* Selection Tag Badge at Top */}
           <div className="absolute -top-3.5 left-4 bg-[#E11D5A] text-white font-mono text-[11px] font-black px-2.5 py-0.5 tracking-wider uppercase select-none shadow-xs">
-            {t("WHAT DIVE INTO MY WORK", "PRINSIP & PENDEKATAN KERJA")}
+            {t("WORK PRINCIPLES & APPROACH", "PRINSIP & PENDEKATAN KERJA")}
           </div>
 
           {/* 4 Staggered Philosophy Cards aligned with CV */}
-          <div className="flex flex-col gap-14 sm:gap-20 md:gap-24 pt-4 sm:pt-6">
+          <div className="flex flex-col gap-6 md:gap-20 lg:gap-24 pt-4 sm:pt-6">
 
             {/* ─── ROW 1: Card 1 (Cyan, Left) & "solve first, code later." ─── */}
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 md:gap-8">
@@ -44,9 +44,15 @@ const StorySection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
-                className="w-full md:w-[54%] bg-[#A8E5FF] p-7 sm:p-9 md:p-10 text-neutral-900 shadow-xs"
+                className="w-full md:w-[54%] bg-[#A8E5FF] p-6 sm:p-9 md:p-10 text-neutral-900 shadow-xs"
               >
-                <h3 className="text-2xl sm:text-3xl md:text-[32px] font-bold tracking-tight leading-[1.2] mb-4 text-neutral-900">
+                <span
+                  style={{ fontFamily: "var(--font-caveat), cursive" }}
+                  className="md:hidden block text-xl font-bold text-neutral-800 mb-1"
+                >
+                  {t("solve first, code later.", "pahami dulu, baru koding.")}
+                </span>
+                <h3 className="text-2xl sm:text-3xl md:text-[32px] font-bold tracking-tight leading-[1.2] mb-3 md:mb-4 text-neutral-900">
                   {t("Architecting for Real-World Impact", "Merancang untuk Dampak Nyata")}
                 </h3>
                 <p className="text-sm sm:text-base leading-[1.65] text-neutral-800 font-normal">
@@ -58,7 +64,7 @@ const StorySection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
               </motion.div>
 
               {/* Hand-drawn Annotation: Curved Arrow pointing to "solve first, code later." */}
-              <div className="w-full md:w-[42%] flex items-center gap-3 pl-2 sm:pl-4 pt-2 md:pt-8 select-none">
+              <div className="hidden md:flex w-full md:w-[42%] items-center gap-3 pl-2 sm:pl-4 pt-2 md:pt-8 select-none">
                 <svg viewBox="0 0 64 26" className="w-14 h-7 text-neutral-800 shrink-0 fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M 4 8 C 22 12, 42 19, 58 22" />
                   <path d="M 48 18 L 58 22 L 50 26" />
@@ -75,7 +81,7 @@ const StorySection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
             {/* ─── ROW 2: "secure by design!" & Card 2 (Yellow, Right) with Moving FIRMAN Cursor ─── */}
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 md:gap-8">
               {/* Hand-drawn Annotation (Left): "secure by design!" with Arrow pointing to Card 2 */}
-              <div className="order-2 md:order-1 w-full md:w-[42%] flex items-center justify-start md:justify-end gap-3 pr-2 sm:pr-4 pb-2 md:pb-8 select-none">
+              <div className="hidden md:flex order-2 md:order-1 w-full md:w-[42%] items-center justify-start md:justify-end gap-3 pr-2 sm:pr-4 pb-2 md:pb-8 select-none">
                 <span
                   style={{ fontFamily: "var(--font-caveat), cursive" }}
                   className="text-2xl sm:text-3xl font-bold text-neutral-800 leading-tight select-none rotate-[-3deg]"
@@ -94,9 +100,15 @@ const StorySection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
-                className="order-1 md:order-2 w-full md:w-[54%] bg-[#FBE5A2] p-7 sm:p-9 md:p-10 text-neutral-900 shadow-xs relative"
+                className="order-1 md:order-2 w-full md:w-[54%] bg-[#FBE5A2] p-6 sm:p-9 md:p-10 text-neutral-900 shadow-xs relative"
               >
-                <h3 className="text-2xl sm:text-3xl md:text-[32px] font-bold tracking-tight leading-[1.2] mb-4 text-neutral-900">
+                <span
+                  style={{ fontFamily: "var(--font-caveat), cursive" }}
+                  className="md:hidden block text-xl font-bold text-neutral-800 mb-1"
+                >
+                  {t("secure by design!", "aman sejak perancangan!")}
+                </span>
+                <h3 className="text-2xl sm:text-3xl md:text-[32px] font-bold tracking-tight leading-[1.2] mb-3 md:mb-4 text-neutral-900">
                   {t("Bridging Full-Stack & Secure Coding", "Menjembatani Full-Stack & Keamanan Sistem")}
                 </h3>
                 <p className="text-sm sm:text-base leading-[1.65] text-neutral-800 font-normal">
@@ -111,7 +123,7 @@ const StorySection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
                   text="FIRMAN"
                   bgColor="#E11D5A"
                   textColor="text-white"
-                  className="absolute -bottom-5 -right-3 sm:-bottom-6 sm:-right-6"
+                  className="hidden md:block absolute -bottom-6 -right-6"
                   initialRotate={-11}
                 />
               </motion.div>
@@ -125,9 +137,15 @@ const StorySection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
-                className="w-full md:w-[54%] bg-[#A9DFBF] p-7 sm:p-9 md:p-10 text-neutral-900 shadow-xs"
+                className="w-full md:w-[54%] bg-[#A9DFBF] p-6 sm:p-9 md:p-10 text-neutral-900 shadow-xs"
               >
-                <h3 className="text-2xl sm:text-3xl md:text-[32px] font-bold tracking-tight leading-[1.2] mb-4 text-neutral-900">
+                <span
+                  style={{ fontFamily: "var(--font-caveat), cursive" }}
+                  className="md:hidden block text-xl font-bold text-neutral-800 mb-1"
+                >
+                  {t("we, not me.", "kolaborasi, bukan ego.")}
+                </span>
+                <h3 className="text-2xl sm:text-3xl md:text-[32px] font-bold tracking-tight leading-[1.2] mb-3 md:mb-4 text-neutral-900">
                   {t("Cross-Functional Synergy & Leadership", "Kolaborasi Lintas Fungsi & Kepemimpinan")}
                 </h3>
                 <p className="text-sm sm:text-base leading-[1.65] text-neutral-800 font-normal">
@@ -139,7 +157,7 @@ const StorySection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
               </motion.div>
 
               {/* Hand-drawn Annotation: Arrow pointing down-right to "we, not me." */}
-              <div className="w-full md:w-[42%] flex items-center gap-3 pl-2 sm:pl-4 pt-2 md:pt-8 select-none">
+              <div className="hidden md:flex w-full md:w-[42%] items-center gap-3 pl-2 sm:pl-4 pt-2 md:pt-8 select-none">
                 <svg viewBox="0 0 64 26" className="w-14 h-7 text-neutral-800 shrink-0 fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M 4 8 C 22 12, 42 19, 58 22" />
                   <path d="M 48 18 L 58 22 L 50 26" />
@@ -156,7 +174,7 @@ const StorySection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
             {/* ─── ROW 4: "details build trust." & Card 4 (Soft Pink, Right) ─── */}
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 md:gap-8">
               {/* Hand-drawn Annotation (Left): "details build trust." with Arrow pointing to Card 4 */}
-              <div className="order-2 md:order-1 w-full md:w-[42%] flex items-center justify-start md:justify-end gap-3 pr-2 sm:pr-4 pb-2 md:pb-8 select-none">
+              <div className="hidden md:flex order-2 md:order-1 w-full md:w-[42%] items-center justify-start md:justify-end gap-3 pr-2 sm:pr-4 pb-2 md:pb-8 select-none">
                 <span
                   style={{ fontFamily: "var(--font-caveat), cursive" }}
                   className="text-2xl sm:text-3xl font-bold text-neutral-800 leading-tight select-none rotate-[-2deg]"
@@ -175,9 +193,15 @@ const StorySection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
-                className="order-1 md:order-2 w-full md:w-[54%] bg-[#FADBD8] p-7 sm:p-9 md:p-10 text-neutral-900 shadow-xs"
+                className="order-1 md:order-2 w-full md:w-[54%] bg-[#FADBD8] p-6 sm:p-9 md:p-10 text-neutral-900 shadow-xs"
               >
-                <h3 className="text-2xl sm:text-3xl md:text-[32px] font-bold tracking-tight leading-[1.2] mb-4 text-neutral-900">
+                <span
+                  style={{ fontFamily: "var(--font-caveat), cursive" }}
+                  className="md:hidden block text-xl font-bold text-neutral-800 mb-1"
+                >
+                  {t("details build trust.", "detail ciptakan rasa percaya.")}
+                </span>
+                <h3 className="text-2xl sm:text-3xl md:text-[32px] font-bold tracking-tight leading-[1.2] mb-3 md:mb-4 text-neutral-900">
                   {t("Precision Engineering & Attention to Detail", "Presisi Teknis & Perhatian pada Detail")}
                 </h3>
                 <p className="text-sm sm:text-base leading-[1.65] text-neutral-800 font-normal">

@@ -16,20 +16,26 @@ export default function Preloader() {
     const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
     async function runTypewriter() {
+      let isId = false;
+      try {
+        isId = localStorage.getItem("preferred_lang") === "ID";
+      } catch {
+        // ignore storage errors
+      }
+
       await sleep(250); // initial brief pause
 
-      // 1. Type "Hey There!"
-      const phrase1 = "Hey There!";
+      // 1. Type greeting
+      const phrase1 = isId ? "Halo!" : "Hey There!";
       for (let i = 1; i <= phrase1.length; i++) {
         if (isCancelled) return;
         setDisplayText(phrase1.substring(0, i));
         await sleep(55);
       }
 
-      // Pause on "Hey There!"
       await sleep(750);
 
-      // 2. Delete "Hey There!"
+      // 2. Delete greeting
       for (let i = phrase1.length; i >= 0; i--) {
         if (isCancelled) return;
         setDisplayText(phrase1.substring(0, i));
@@ -38,8 +44,8 @@ export default function Preloader() {
 
       await sleep(150);
 
-      // 3. Type "Welcome"
-      const phrase2 = "Welcome";
+      // 3. Type welcome
+      const phrase2 = isId ? "Selamat Datang" : "Welcome";
       for (let i = 1; i <= phrase2.length; i++) {
         if (isCancelled) return;
         setDisplayText(phrase2.substring(0, i));

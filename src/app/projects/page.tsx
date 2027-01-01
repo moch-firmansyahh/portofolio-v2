@@ -4,6 +4,7 @@ import MeasurementRuler from "@/components/layout/MeasurementRuler";
 import Footer from "@/components/layout/Footer";
 import ProjectsCatalogSection from "@/components/projects/ProjectsCatalogSection";
 import LetsTalkSection from "@/components/home/LetsTalkSection";
+import ContactSection from "@/components/home/ContactSection";
 import { getProjectsServer } from "@/services/portfolioServer";
 import type { Metadata } from "next";
 
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     "Explore the complete portfolio of web applications, full-stack systems, frontend engineering case studies, and modern UI/UX architectures by Moch. Firmansyah.",
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function ProjectsPage() {
   const projects = await getProjectsServer();
@@ -30,8 +31,9 @@ export default async function ProjectsPage() {
           {/* Projects Folder-Tab Catalog Section */}
           <ProjectsCatalogSection initialProjects={projects} />
 
-          {/* Let's Talk CTA Section (1:1 with Nudge Folio Case Study Bottom CTA) */}
+          {/* Let's Talk & Contact CTA Sections */}
           <LetsTalkSection />
+          <ContactSection />
         </main>
 
         <Footer />

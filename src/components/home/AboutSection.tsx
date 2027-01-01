@@ -1,23 +1,35 @@
 "use client";
 
-import { useState, useEffect, type ComponentType, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { motion } from "framer-motion";
-import { getProfile } from "@/services/portfolio";
-import { PERSONAL_INFO as DEFAULT_INFO } from "@/data/portfolioData";
 import { useLanguage } from "@/context/LanguageContext";
-import type { PersonalInfo } from "@/types/profile";
 
-/* ─── Hand-drawn Pencil / Sketch Arch Divider (1:1 with reference) ─── */
+/* ─── Hand-drawn Pencil / Sketch Arch Divider (viewport-gated for 0 background GPU) ─── */
 function ElectricLine() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setInView(entry.isIntersecting);
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="relative w-full overflow-hidden select-none pointer-events-none -mt-3 sm:-mt-5 mb-2">
+    <div
+      ref={containerRef}
+      className="relative w-full overflow-hidden select-none pointer-events-none -mt-3 sm:-mt-5 mb-2"
+    >
       <svg
         viewBox="0 0 1440 90"
         className="w-full h-12 sm:h-16 md:h-20 block"
         preserveAspectRatio="none"
         fill="none"
       >
-        {/* SVG filter for organic graphite pencil grain with animating seed for living pencil jitter */}
         <defs>
           <filter
             id="pencil-texture"
@@ -29,16 +41,18 @@ function ElectricLine() {
             <feTurbulence
               type="fractalNoise"
               baseFrequency="0.05"
-              numOctaves="3"
+              numOctaves="1"
               result="noise"
             >
-              <animate
-                attributeName="seed"
-                from="1"
-                to="100"
-                dur="1.2s"
-                repeatCount="indefinite"
-              />
+              {inView && (
+                <animate
+                  attributeName="seed"
+                  from="1"
+                  to="100"
+                  dur="1.2s"
+                  repeatCount="indefinite"
+                />
+              )}
             </feTurbulence>
             <feDisplacementMap
               in="SourceGraphic"
@@ -50,23 +64,27 @@ function ElectricLine() {
           </filter>
         </defs>
 
-        {/* Hand-drawn arch path with living pencil sketch wiggle animation */}
         <motion.path
+          d="M 0 88 C 220 72, 450 48, 720 28 C 960 10, 1180 20, 1440 68"
           stroke="#4B5563"
           strokeWidth="1.3"
           strokeLinecap="round"
           strokeDasharray="260 4 180 3 130 2"
           filter="url(#pencil-texture)"
           opacity={0.8}
-          animate={{
-            d: [
-              "M 0 88 C 220 72, 450 48, 720 28 C 960 10, 1180 20, 1440 68",
-              "M 0 87 C 220 73, 450 47, 720 29 C 960 11, 1180 19, 1440 67",
-              "M 0 89 C 220 71, 450 49, 720 27 C 960 9, 1180 21, 1440 69",
-              "M 0 88 C 220 72, 450 48, 720 28 C 960 10, 1180 20, 1440 68",
-            ],
-            strokeDashoffset: [0, -40, -80, -120],
-          }}
+          animate={
+            inView
+              ? {
+                  d: [
+                    "M 0 88 C 220 72, 450 48, 720 28 C 960 10, 1180 20, 1440 68",
+                    "M 0 87 C 220 73, 450 47, 720 29 C 960 11, 1180 19, 1440 67",
+                    "M 0 89 C 220 71, 450 49, 720 27 C 960 9, 1180 21, 1440 69",
+                    "M 0 88 C 220 72, 450 48, 720 28 C 960 10, 1180 20, 1440 68",
+                  ],
+                  strokeDashoffset: [0, -40, -80, -120],
+                }
+              : undefined
+          }
           transition={{
             d: {
               duration: 0.6,
@@ -81,22 +99,26 @@ function ElectricLine() {
           }}
         />
 
-        {/* Second layered sketch stroke adding subtle pencil friction/jitter */}
         <motion.path
+          d="M 2 87 C 222 71, 452 47, 720 28 C 958 11, 1178 21, 1438 69"
           stroke="#9CA3AF"
           strokeWidth="0.8"
           strokeLinecap="round"
           strokeDasharray="160 5 210 3"
           filter="url(#pencil-texture)"
           opacity={0.5}
-          animate={{
-            d: [
-              "M 2 87 C 222 71, 452 47, 720 28 C 958 11, 1178 21, 1438 69",
-              "M 2 88 C 222 70, 452 48, 720 27 C 958 12, 1178 20, 1438 70",
-              "M 2 86 C 222 72, 452 46, 720 29 C 958 10, 1178 22, 1438 68",
-              "M 2 87 C 222 71, 452 47, 720 28 C 958 11, 1178 21, 1438 69",
-            ],
-          }}
+          animate={
+            inView
+              ? {
+                  d: [
+                    "M 2 87 C 222 71, 452 47, 720 28 C 958 11, 1178 21, 1438 69",
+                    "M 2 88 C 222 70, 452 48, 720 27 C 958 12, 1178 20, 1438 70",
+                    "M 2 86 C 222 72, 452 46, 720 29 C 958 10, 1178 22, 1438 68",
+                    "M 2 87 C 222 71, 452 47, 720 28 C 958 11, 1178 21, 1438 69",
+                  ],
+                }
+              : undefined
+          }
           transition={{
             duration: 0.5,
             repeat: Infinity,
@@ -307,30 +329,7 @@ function SkillBadge({
   );
 }
 export default function AboutSection() {
-  const [profile, setProfile] = useState<PersonalInfo>(DEFAULT_INFO);
   const { t } = useLanguage();
-
-  useEffect(() => {
-    let isMounted = true;
-    async function loadLiveProfile() {
-      try {
-        const live = await getProfile();
-        if (isMounted && live) {
-          setProfile(live);
-        }
-      } catch (err) {
-        console.warn("Using default profile in AboutSection:", err);
-      }
-    }
-    loadLiveProfile();
-
-    window.addEventListener("focus", loadLiveProfile);
-
-    return () => {
-      isMounted = false;
-      window.removeEventListener("focus", loadLiveProfile);
-    };
-  }, []);
 
   return (
     <section id="about" className="relative bg-transparent">
@@ -384,8 +383,8 @@ export default function AboutSection() {
         >
           <h2 className="mx-auto max-w-4xl text-balance text-3xl font-bold leading-[1.2] tracking-[-0.02em] text-neutral-900 sm:text-4xl md:text-5xl lg:text-[52px]">
             {t(
-              "I'm Moch Firmansyah, a frontend developer in Bandung who gets excited",
-              "Saya Moch Firmansyah, seorang frontend developer di Bandung yang antusias",
+              "I'm Moch Firmansyah, a Full Stack Developer in Bandung who gets excited",
+              "Saya Moch Firmansyah, seorang Full Stack Developer di Bandung yang antusias",
             )}
             <InlineGlyph>
               <PuzzleGlyph />

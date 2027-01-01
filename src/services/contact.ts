@@ -6,6 +6,8 @@ import type { ContactMessagePayload, ContactApiResponse } from "@/types/contact"
 export async function sendContactMessage(
   payload: ContactMessagePayload
 ): Promise<ContactApiResponse> {
+  const isEn = payload.language === "EN";
+
   try {
     const response = await fetch("/api/contact", {
       method: "POST",
@@ -20,19 +22,32 @@ export async function sendContactMessage(
     if (!response.ok) {
       return {
         success: false,
-        error: data.error || `Gagal mengirim pesan (Status ${response.status}).`,
+        error:
+          data.error ||
+          (isEn
+            ? `Failed to send message (Status ${response.status}).`
+            : `Gagal mengirim pesan (Status ${response.status}).`),
       };
     }
 
     return {
       success: true,
-      message: data.message || "Pesan Anda berhasil dikirim!",
+      message:
+        data.message ||
+        (isEn ? "Your message has been sent!" : "Pesan Anda berhasil dikirim!"),
     };
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Terjadi gangguan jaringan.";
+    const message =
+      err instanceof Error
+        ? err.message
+        : isEn
+          ? "A network error occurred."
+          : "Terjadi gangguan jaringan.";
     return {
       success: false,
-      error: `Koneksi gagal: ${message}. Silakan periksa jaringan Anda.`,
+      error: isEn
+        ? `Connection failed: ${message}. Please check your network.`
+        : `Koneksi gagal: ${message}. Silakan periksa jaringan Anda.`,
     };
   }
 }

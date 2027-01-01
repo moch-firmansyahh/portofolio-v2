@@ -8,7 +8,7 @@ import AnimatedCursorBadge from "@/components/about/AnimatedCursorBadge";
 /* ─── Company & Organization Logos ─── */
 function ReacteevLogo() {
   return (
-    <div className="w-8 h-8 rounded-lg bg-[#00C2FF] border-2 border-black flex items-center justify-center font-mono font-black text-xs text-black shadow-[2px_2px_0px_#000]">
+    <div className="w-9 h-9 rounded-lg bg-[#A8E5FF] flex items-center justify-center font-mono font-bold text-xs text-[#0C4A6E] shrink-0">
       R
     </div>
   );
@@ -16,7 +16,7 @@ function ReacteevLogo() {
 
 function CCILogo() {
   return (
-    <div className="w-8 h-8 rounded-lg bg-[#FFE600] border-2 border-black flex items-center justify-center font-mono font-black text-xs text-black shadow-[2px_2px_0px_#000]">
+    <div className="w-9 h-9 rounded-lg bg-[#FEF08A] flex items-center justify-center font-mono font-bold text-xs text-[#713F12] shrink-0">
       CCI
     </div>
   );
@@ -24,7 +24,7 @@ function CCILogo() {
 
 function CPSLogo() {
   return (
-    <div className="w-8 h-8 rounded-lg bg-[#EDB22E] border-2 border-black flex items-center justify-center font-mono font-black text-xs text-black shadow-[2px_2px_0px_#000]">
+    <div className="w-9 h-9 rounded-lg bg-[#FBE5A2] flex items-center justify-center font-mono font-bold text-xs text-[#593E08] shrink-0">
       CPS
     </div>
   );
@@ -32,7 +32,7 @@ function CPSLogo() {
 
 function GDGLogo() {
   return (
-    <div className="w-8 h-8 rounded-lg bg-[#10B981] border-2 border-black flex items-center justify-center font-mono font-black text-xs text-white shadow-[2px_2px_0px_#000]">
+    <div className="w-9 h-9 rounded-lg bg-[#A9DFBF] flex items-center justify-center font-mono font-bold text-xs text-[#0D4834] shrink-0">
       GDG
     </div>
   );
@@ -60,9 +60,9 @@ const WorkSection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
           <div className="w-2.5 h-2.5 bg-white border border-[#00C2FF] absolute -bottom-1.5 -left-1.5 z-20" />
           <div className="w-2.5 h-2.5 bg-white border border-[#00C2FF] absolute -bottom-1.5 -right-1.5 z-20" />
 
-          {/* Selection Tag Badge at Top: WHAT DIVE INTO MY WORK (cyan 1:1) */}
+          {/* Selection Tag Badge at Top */}
           <div className="absolute -top-3.5 left-4 bg-[#00C2FF] text-black font-mono text-[11px] font-black px-2.5 py-0.5 tracking-wider uppercase select-none shadow-xs">
-            {t("WHAT DIVE INTO MY WORK", "PENGALAMAN KERJA")}
+            {t("WORK EXPERIENCE", "PENGALAMAN KERJA")}
           </div>
 
           {/* Section Header: Timeline */}

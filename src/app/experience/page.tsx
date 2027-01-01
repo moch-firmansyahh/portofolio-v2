@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     "Explore the learning roadmap, engineering labs, study groups, and hands-on web development journey of Moch. Firmansyah at Telkom University.",
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function ExperiencePage() {
   const experiences = await getExperiencesServer();

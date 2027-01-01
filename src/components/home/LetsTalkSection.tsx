@@ -4,92 +4,6 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion, useSpring, useMotionValue, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 
-/**
- * 1:1 Custom Chunky Modernist Modular Vector Typography
- * for "LET'S TALK" matching reference screenshot.
- */
-function LetsTalkTypography() {
-  return (
-    <div className="w-full select-none text-neutral-900">
-      <svg
-        viewBox="0 0 692 90"
-        style={{ overflow: "visible" }}
-        className="w-full max-w-[560px] md:max-w-[620px] h-auto block select-none overflow-visible"
-        fill="currentColor"
-        aria-label="LET'S TALK"
-      >
-        {/* === LET'S === */}
-        {/* L */}
-        <g transform="translate(0, 0)">
-          <path
-            fillRule="evenodd"
-            d="M 10 0 H 22 C 28 0 32 4 32 10 V 62 H 60 C 66 62 70 66 70 72 V 80 C 70 86 66 90 60 90 H 10 C 4 90 0 86 0 80 V 10 C 0 4 4 0 10 0 Z"
-          />
-        </g>
-        {/* E */}
-        <g transform="translate(76, 0)">
-          <path
-            fillRule="evenodd"
-            d="M 10 0 H 60 C 66 0 70 4 70 10 V 20 C 70 26 66 30 60 30 H 28 V 40 H 52 C 58 40 62 44 62 50 V 56 C 62 62 58 66 52 66 H 28 V 74 H 60 C 66 74 70 78 70 84 V 86 C 70 88 68 90 64 90 H 10 C 4 90 0 86 0 80 V 10 C 0 4 4 0 10 0 Z"
-          />
-        </g>
-        {/* T */}
-        <g transform="translate(152, 0)">
-          <path
-            fillRule="evenodd"
-            d="M 4 0 H 66 C 72 0 76 4 76 10 V 20 C 76 26 72 30 66 30 H 46 V 80 C 46 86 42 90 36 90 H 34 C 28 90 24 86 24 80 V 30 H 4 C 1 30 0 26 0 20 V 10 C 0 4 4 0 4 0 Z"
-          />
-        </g>
-        {/* ' (Apostrophe) */}
-        <g transform="translate(230, 2)">
-          <path
-            fillRule="evenodd"
-            d="M 4 0 H 18 C 22 0 24 3 24 7 V 22 C 24 28 20 32 14 36 C 8 36 4 30 4 24 V 4 C 4 2 2 0 0 0 H 4 Z"
-          />
-        </g>
-        {/* S */}
-        <g transform="translate(262, 0)">
-          <path
-            fillRule="evenodd"
-            d="M 20 0 H 56 C 62 0 66 4 66 10 V 22 C 66 28 62 32 56 32 H 26 C 22 32 20 34 20 36 C 20 38 22 40 26 40 H 50 C 62 40 68 48 68 58 V 70 C 68 82 58 90 46 90 H 12 C 6 90 2 86 2 80 V 68 C 2 62 6 58 12 58 H 42 C 46 58 48 56 48 54 C 48 52 46 50 42 50 H 18 C 6 50 2 42 2 32 V 20 C 2 8 10 0 20 0 Z"
-          />
-        </g>
-
-        {/* === TALK === */}
-        {/* T */}
-        <g transform="translate(366, 0)">
-          <path
-            fillRule="evenodd"
-            d="M 4 0 H 66 C 72 0 76 4 76 10 V 20 C 76 26 72 30 66 30 H 46 V 80 C 46 86 42 90 36 90 H 34 C 28 90 24 86 24 80 V 30 H 4 C 1 30 0 26 0 20 V 10 C 0 4 4 0 4 0 Z"
-          />
-        </g>
-        {/* A (Distinctive Modular Hourglass/Loop A) */}
-        <g transform="translate(442, 0)">
-          <path
-            fillRule="evenodd"
-            d="M 24 0 H 46 C 58 0 66 8 66 19 C 66 28 60 34 50 38 C 45 40 43 43 46 47 C 56 52 68 62 68 76 V 80 C 68 86 64 90 58 90 H 46 C 40 90 36 86 36 80 V 68 C 36 60 30 56 24 56 C 18 56 12 60 12 68 V 80 C 12 86 8 90 2 90 H -2 C -8 90 -12 86 -12 80 V 76 C -12 62 0 52 10 47 C 13 43 11 40 6 38 C -4 34 -10 28 -10 19 C -10 8 -2 0 10 0 Z M 16 18 C 16 23 20 27 25 27 C 30 27 34 23 34 18 C 34 13 30 9 25 9 C 20 9 16 13 16 18 Z"
-            transform="translate(12, 0)"
-          />
-        </g>
-        {/* L */}
-        <g transform="translate(524, 0)">
-          <path
-            fillRule="evenodd"
-            d="M 10 0 H 22 C 28 0 32 4 32 10 V 62 H 60 C 66 62 70 66 70 72 V 80 C 70 86 66 90 60 90 H 10 C 4 90 0 86 0 80 V 10 C 0 4 4 0 10 0 Z"
-          />
-        </g>
-        {/* K */}
-        <g transform="translate(594, 0)">
-          <path
-            fillRule="evenodd"
-            d="M 10 0 H 22 C 28 0 32 4 32 10 V 42 L 56 12 C 60 6 66 0 74 0 H 82 C 88 0 92 6 88 12 L 58 48 L 90 78 C 94 82 92 90 84 90 H 70 C 64 90 58 86 54 82 L 32 58 V 80 C 32 86 28 90 22 90 H 10 C 4 90 0 86 0 80 V 10 C 0 4 4 0 10 0 Z"
-          />
-        </g>
-      </svg>
-    </div>
-  );
-}
-
 // 1:1 Perfectly Symmetrical 4-Lobed Clover with 4 Sharp V-Notches (Matching Reference Screenshot)
 const BLOB_PATH = `
   M 250 74
@@ -104,12 +18,16 @@ const BLOB_PATH = `
   Z
 `;
 
+const MARQUEE_W = 340;
+const MARQUEE_H = 290;
+
 export default function LetsTalkSection() {
   const { t } = useLanguage();
   const charRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
+  const marqueeRef = useRef<HTMLDivElement>(null);
+  const lastPosRef = useRef({ x: -500, y: -500 });
   const [isHovered, setIsHovered] = useState(false);
-  const [mousePos, setMousePos] = useState({ x: -500, y: -500 });
 
   // Mouse coordinate springs for responsive eye movement
   const mouseX = useMotionValue(0);
@@ -120,22 +38,44 @@ export default function LetsTalkSection() {
   const eyeY = useSpring(mouseY, springConfig);
 
   const [isBlinking, setIsBlinking] = useState(false);
-  const lastMouseMoveRef = useRef(Date.now());
+  const lastMouseMoveRef = useRef<number>(0);
 
-  // Handle Mouse movement on LetsTalk Canvas matching HeroSection ("AWAL")
+  // Sync marquee coordinates directly when hover marquee mounts
+  useEffect(() => {
+    if (!isHovered || !marqueeRef.current) return;
+    marqueeRef.current.style.left = `${lastPosRef.current.x - MARQUEE_W / 2}px`;
+    marqueeRef.current.style.top = `${Math.max(12, lastPosRef.current.y - MARQUEE_H / 2)}px`;
+  }, [isHovered]);
+
+  // Direct DOM mouse tracking (0 React re-render)
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!sectionRef.current) return;
     const rect = sectionRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    setMousePos({ x, y });
+    lastPosRef.current.x = x;
+    lastPosRef.current.y = y;
+
+    if (marqueeRef.current) {
+      marqueeRef.current.style.left = `${x - MARQUEE_W / 2}px`;
+      marqueeRef.current.style.top = `${Math.max(12, y - MARQUEE_H / 2)}px`;
+    }
   };
 
-  // Eye pupil tracking
+  // Eye pupil tracking & idle animations — only active while section is in viewport
   useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    lastMouseMoveRef.current = Date.now();
+    let active = false;
+    let blinkTimeout: ReturnType<typeof setTimeout> | null = null;
+    let idleGazeInterval: ReturnType<typeof setInterval> | null = null;
+    let blinkInterval: ReturnType<typeof setInterval> | null = null;
+
     const handleWindowMouseMove = (e: MouseEvent) => {
+      if (!active || !charRef.current) return;
       lastMouseMoveRef.current = Date.now();
-      if (!charRef.current) return;
       const rect = charRef.current.getBoundingClientRect();
 
       const eyeCenterOriginX = rect.left + rect.width * (322 / 500);
@@ -149,46 +89,68 @@ export default function LetsTalkSection() {
       mouseY.set(Math.sin(angle) * distance);
     };
 
-    window.addEventListener("mousemove", handleWindowMouseMove);
+    const start = () => {
+      if (active) return;
+      active = true;
+      window.addEventListener("mousemove", handleWindowMouseMove, { passive: true });
 
-    // Natural idle gaze shifting
-    const idleGazeInterval = setInterval(() => {
-      const now = Date.now();
-      if (now - lastMouseMoveRef.current > 2200) {
-        const gazeTargets = [
-          { x: 10, y: 1 },
-          { x: 8, y: -4 },
-          { x: 2, y: -7 },
-          { x: 0, y: 0 },
-          { x: 9, y: 4 },
-          { x: -5, y: 3 },
-        ];
-        const randomTarget = gazeTargets[Math.floor(Math.random() * gazeTargets.length)];
-        mouseX.set(randomTarget.x);
-        mouseY.set(randomTarget.y);
+      idleGazeInterval = setInterval(() => {
+        const now = Date.now();
+        if (now - lastMouseMoveRef.current > 2200) {
+          const gazeTargets = [
+            { x: 10, y: 1 },
+            { x: 8, y: -4 },
+            { x: 2, y: -7 },
+            { x: 0, y: 0 },
+            { x: 9, y: 4 },
+            { x: -5, y: 3 },
+          ];
+          const randomTarget = gazeTargets[Math.floor(Math.random() * gazeTargets.length)];
+          mouseX.set(randomTarget.x);
+          mouseY.set(randomTarget.y);
+        }
+      }, 2800);
+
+      blinkInterval = setInterval(() => {
+        setIsBlinking(true);
+        if (blinkTimeout) clearTimeout(blinkTimeout);
+        blinkTimeout = setTimeout(() => {
+          setIsBlinking(false);
+          blinkTimeout = null;
+        }, 150);
+      }, 3800);
+    };
+
+    const stop = () => {
+      if (!active) return;
+      active = false;
+      window.removeEventListener("mousemove", handleWindowMouseMove);
+      if (idleGazeInterval) {
+        clearInterval(idleGazeInterval);
+        idleGazeInterval = null;
       }
-    }, 2800);
+      if (blinkInterval) {
+        clearInterval(blinkInterval);
+        blinkInterval = null;
+      }
+      if (blinkTimeout) {
+        clearTimeout(blinkTimeout);
+        blinkTimeout = null;
+      }
+    };
 
-    // Natural eye blink interval
-    const blinkInterval = setInterval(() => {
-      setIsBlinking(true);
-      setTimeout(() => {
-        setIsBlinking(false);
-      }, 150);
-    }, 3800);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) start();
+      else stop();
+    });
+
+    observer.observe(section);
 
     return () => {
-      window.removeEventListener("mousemove", handleWindowMouseMove);
-      clearInterval(idleGazeInterval);
-      clearInterval(blinkInterval);
+      observer.disconnect();
+      stop();
     };
   }, [mouseX, mouseY]);
-
-  // Dimensions of the Selection Marquee (centered on cursor 1:1 like HeroSection)
-  const marqueeW = 340;
-  const marqueeH = 290;
-  const marqueeX = mousePos.x - marqueeW / 2;
-  const marqueeY = Math.max(12, mousePos.y - marqueeH / 2);
 
   return (
     <section
@@ -201,9 +163,9 @@ export default function LetsTalkSection() {
           window.dispatchEvent(new CustomEvent("toggle-global-cursor", { detail: { hide: false } }));
         }
       }}
-      className="relative w-full bg-transparent min-h-[90vh] lg:min-h-screen flex flex-col justify-center pt-16 sm:pt-20 md:pt-24 pb-32 sm:pb-44 md:pb-56 overflow-hidden select-none"
+      className="relative w-full bg-transparent min-h-[70vh] md:min-h-[85vh] hidden md:flex flex-col justify-center py-16 sm:py-24 md:py-32 overflow-hidden select-none"
     >
-      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10 md:px-12">
+      <div className="relative z-10 w-full mx-auto max-w-7xl px-6 sm:px-10 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-10 md:gap-14 lg:gap-16">
           {/* Kolom Kiri: Green Character (Lebih ke kiri & proporsional) */}
           <div className="md:col-span-5 flex justify-center md:justify-start lg:pl-2">
@@ -306,7 +268,7 @@ export default function LetsTalkSection() {
           </div>
 
           {/* Kolom Kanan: Typography "LET'S TALK" & Subtitle */}
-          <div className="md:col-span-7 flex flex-col justify-center items-start text-left">
+          <div className="md:col-span-7 flex flex-col justify-center items-center text-center md:items-start md:text-left">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -339,6 +301,7 @@ export default function LetsTalkSection() {
       <AnimatePresence>
         {isHovered && (
           <motion.div
+            ref={marqueeRef}
             key="black-marquee-highlight"
             data-hide-global-cursor="true"
             initial={{ scale: 0.15, opacity: 0 }}
@@ -352,10 +315,10 @@ export default function LetsTalkSection() {
             }}
             style={{
               position: "absolute",
-              left: `${marqueeX}px`,
-              top: `${marqueeY}px`,
-              width: `${marqueeW}px`,
-              height: `${marqueeH}px`,
+              left: "-500px",
+              top: "-500px",
+              width: `${MARQUEE_W}px`,
+              height: `${MARQUEE_H}px`,
               backgroundColor: "#FFFFFF",
               mixBlendMode: "difference",
               pointerEvents: "none",

@@ -9,75 +9,8 @@ import {
   useSpring,
 } from "framer-motion";
 import { PERSONAL_INFO as DEFAULT_INFO } from "@/data/portfolioData";
-import { getProfile } from "@/services/portfolio";
 import type { PersonalInfo } from "@/types/profile";
 import { useLanguage } from "@/context/LanguageContext";
-
-/**
- * 1:1 Modular Chunky Vector Typography for "CONTACT"
- * matching the reference screenshot.
- */
-function ContactTypography() {
-  return (
-    <svg
-      viewBox="0 0 460 70"
-      className="h-7 sm:h-9 md:h-11 lg:h-12 w-auto block select-none"
-      fill="currentColor"
-      aria-label="CONTACT"
-    >
-      {/* C */}
-      <g transform="translate(0, 0)">
-        <path
-          fillRule="evenodd"
-          d="M 16 0 H 42 C 48 0 52 4 52 10 V 16 C 52 22 48 26 42 26 H 24 C 20 26 18 28 18 32 V 38 C 18 42 20 44 24 44 H 42 C 48 44 52 48 52 54 V 60 C 52 66 48 70 42 70 H 16 C 6 70 0 64 0 54 V 16 C 0 6 6 0 16 0 Z"
-        />
-      </g>
-      {/* O */}
-      <g transform="translate(60, 0)">
-        <path
-          fillRule="evenodd"
-          d="M 16 0 H 40 C 50 0 56 6 56 16 V 54 C 56 64 50 70 40 70 H 16 C 6 70 0 64 0 54 V 16 C 0 6 6 0 16 0 Z M 18 20 H 38 C 40 20 41 21 41 23 V 47 C 41 49 40 50 38 50 H 18 C 16 50 15 49 15 47 V 23 C 15 21 16 20 18 20 Z"
-        />
-      </g>
-      {/* N */}
-      <g transform="translate(124, 0)">
-        <path
-          fillRule="evenodd"
-          d="M 8 0 H 18 C 22 0 24 2 24 6 V 34 L 38 4 C 40 1 43 0 47 0 H 52 C 56 0 58 4 58 8 V 64 C 58 68 56 70 52 70 H 44 C 40 70 38 68 38 64 V 36 L 24 66 C 22 69 19 70 15 70 H 8 C 4 70 0 66 0 62 V 8 C 0 4 4 0 8 0 Z"
-        />
-      </g>
-      {/* T */}
-      <g transform="translate(190, 0)">
-        <path
-          fillRule="evenodd"
-          d="M 3 0 H 53 C 57 0 60 3 60 7 V 15 C 60 19 57 22 53 22 H 36 V 63 C 36 67 33 70 29 70 H 27 C 23 70 20 67 20 63 V 22 H 3 C 0 22 0 19 0 15 V 7 C 0 3 3 0 3 0 Z"
-        />
-      </g>
-      {/* A (Distinctive Modular Hourglass/Loop A matching reference) */}
-      <g transform="translate(254, 0)">
-        <path
-          fillRule="evenodd"
-          d="M 18 0 H 36 C 45 0 52 6 52 15 C 52 22 47 27 39 30 C 35 31 34 33 36 36 C 44 40 54 48 54 59 V 63 C 54 67 51 70 46 70 H 36 C 32 70 29 67 29 63 V 53 C 29 47 24 44 19 44 C 14 44 9 47 9 53 V 63 C 9 67 6 70 1 70 H -2 C -7 70 -10 67 -10 63 V 59 C -10 48 0 40 8 36 C 10 33 9 31 5 30 C -3 27 -8 22 -8 15 C -8 6 -1 0 8 0 Z M 12 14 C 12 18 15 21 19 21 C 23 21 26 18 26 14 C 26 10 23 7 19 7 C 15 7 12 10 12 14 Z"
-          transform="translate(10, 0)"
-        />
-      </g>
-      {/* C */}
-      <g transform="translate(328, 0)">
-        <path
-          fillRule="evenodd"
-          d="M 16 0 H 42 C 48 0 52 4 52 10 V 16 C 52 22 48 26 42 26 H 24 C 20 26 18 28 18 32 V 38 C 18 42 20 44 24 44 H 42 C 48 44 52 48 52 54 V 60 C 52 66 48 70 42 70 H 16 C 6 70 0 64 0 54 V 16 C 0 6 6 0 16 0 Z"
-        />
-      </g>
-      {/* T */}
-      <g transform="translate(388, 0)">
-        <path
-          fillRule="evenodd"
-          d="M 3 0 H 53 C 57 0 60 3 60 7 V 15 C 60 19 57 22 53 22 H 36 V 63 C 36 67 33 70 29 70 H 27 C 23 70 20 67 20 63 V 22 H 3 C 0 22 0 19 0 15 V 7 C 0 3 3 0 3 0 Z"
-        />
-      </g>
-    </svg>
-  );
-}
 
 /**
  * 1:1 Animated Contact Badge Matching User Reference:
@@ -138,11 +71,16 @@ function HazardBadge({ isHovered = false }: { isHovered?: boolean }) {
   );
 }
 
-export default function ContactSection() {
+interface ContactSectionProps {
+  initialProfile?: PersonalInfo;
+}
+
+export default function ContactSection({ initialProfile }: ContactSectionProps) {
   const { t } = useLanguage();
-  const [profile, setProfile] = useState<PersonalInfo>(DEFAULT_INFO);
+  const profile = initialProfile || DEFAULT_INFO;
   const [isHovered, setIsHovered] = useState(false);
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const buttonRef = useRef<HTMLDivElement>(null);
 
   // Nilai pergerakan (Parallax) tombol
   const x = useMotionValue(0);
@@ -150,30 +88,13 @@ export default function ContactSection() {
   const springX = useSpring(x, { stiffness: 150, damping: 20 });
   const springY = useSpring(y, { stiffness: 150, damping: 20 });
 
+  // Interaksi parallax tombol hanya aktif saat section terlihat di viewport
   useEffect(() => {
-    let isMounted = true;
-    async function loadProfile() {
-      try {
-        const liveProfile = await getProfile();
-        if (isMounted && liveProfile) {
-          setProfile(liveProfile);
-        }
-      } catch (err) {
-        console.warn("Using fallback profile in ContactSection:", err);
-      }
-    }
-    loadProfile();
+    const section = sectionRef.current;
+    if (!section) return;
 
-    window.addEventListener("focus", loadProfile);
+    let listening = false;
 
-    return () => {
-      isMounted = false;
-      window.removeEventListener("focus", loadProfile);
-    };
-  }, []);
-
-  // Interaksi pergerakan parallax tombol saat kursor mendekat
-  useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       if (!buttonRef.current) return;
       const rect = buttonRef.current.getBoundingClientRect();
@@ -182,7 +103,6 @@ export default function ContactSection() {
       const deltaX = e.clientX - centerX;
       const deltaY = e.clientY - centerY;
 
-      // Cek apakah mouse ada di dalam / area tombol
       const isOver =
         e.clientX >= rect.left &&
         e.clientX <= rect.right &&
@@ -190,28 +110,80 @@ export default function ContactSection() {
         e.clientY <= rect.bottom;
 
       if (isOver) {
-        // Jika arah mengarah ke tombol, pergerakan responsif
         x.set(deltaX * 0.12);
         y.set(deltaY * 0.12);
       } else {
-        // Jika tidak mengarah, pergerakan halus
         x.set(deltaX * 0.015);
         y.set(deltaY * 0.015);
       }
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !listening) {
+        listening = true;
+        window.addEventListener("mousemove", handleMouseMove, { passive: true });
+      } else if (!entry.isIntersecting && listening) {
+        listening = false;
+        window.removeEventListener("mousemove", handleMouseMove);
+      }
+    });
+
+    observer.observe(section);
+
+    return () => {
+      observer.disconnect();
+      if (listening) window.removeEventListener("mousemove", handleMouseMove);
+    };
   }, [x, y]);
 
   return (
     <section
+      ref={sectionRef}
       id="contact"
-      className="relative w-full bg-transparent pt-16 sm:pt-24 md:pt-32 pb-16 sm:pb-24 md:pb-32 select-none overflow-hidden"
+      className="relative w-full bg-transparent py-10 md:py-24 lg:py-32 select-none overflow-hidden"
     >
-      <div className="relative z-10 mx-auto max-w-[1400px] px-3 sm:px-6 md:px-8">
+      {/* Compact Mobile Contact CTA (< md) */}
+      <div className="md:hidden px-5">
+        <div className="bg-[#FBE5A2] p-6 space-y-4">
+          <div className="flex items-center gap-3">
+            <div className="h-10 w-10 shrink-0 rounded-full bg-[#111212] text-white flex items-center justify-center font-bold text-sm">
+              F
+            </div>
+            <div>
+              <h3 className="font-bold text-[#111212] text-base leading-tight">
+                {profile.shortName || "Firman"}
+              </h3>
+              <p className="font-mono text-[11px] text-neutral-700">
+                Bandung, Indonesia
+              </p>
+            </div>
+          </div>
+
+          <p className="text-sm text-neutral-900 leading-relaxed">
+            {t(
+              "Open to internships, freelance web projects, and tech collaborations.",
+              "Terbuka untuk magang, proyek freelance web, dan kolaborasi teknologi."
+            )}
+          </p>
+
+          <Link
+            href="/contact"
+            className="inline-flex items-stretch bg-[#111212] border-2 border-[#111212] shadow-[3px_3px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all select-none"
+          >
+            <span className="bg-[#00C2FF] text-[#111212] font-black px-3 py-2.5 flex items-center justify-center text-xs border-r-2 border-[#111212] font-mono">
+              &gt;&gt;
+            </span>
+            <span className="px-5 py-2.5 font-black text-xs tracking-wider text-white uppercase flex items-center">
+              {t("CONTACT ME", "HUBUNGI SAYA")}
+            </span>
+          </Link>
+        </div>
+      </div>
+
+      {/* Desktop Graphic Wave Banner (md+, 100% preserved) */}
+      <div className="hidden md:block relative z-10 w-full mx-auto max-w-[1400px] px-6 md:px-8">
         {/* ── 1:1 Contact Banner Graphic Card Sesuai Screenshot Referensi ── */}
-        <div className="relative w-full overflow-hidden rounded-[26px] sm:rounded-[36px] md:rounded-[44px] border-2 sm:border-[2.5px] border-black/90 shadow-[0_16px_50px_rgba(0,0,0,0.14)] min-h-[440px] sm:min-h-[520px] md:min-h-[580px] lg:min-h-[640px] flex items-center justify-center">
+        <div className="relative w-full overflow-hidden rounded-[26px] sm:rounded-[36px] md:rounded-[44px] border-2 sm:border-[2.5px] border-black/90 shadow-[0_16px_50px_rgba(0,0,0,0.14)] min-h-[420px] sm:min-h-[520px] md:min-h-[580px] lg:min-h-[640px] flex flex-col justify-between gap-8 p-5 sm:p-0 sm:flex-row sm:items-center sm:justify-center">
           {/* Dynamic 1:1 Yellow & Chocolate Brown Diagonal Organic Pattern */}
           <div className="absolute inset-0 w-full h-full">
             <svg
@@ -263,13 +235,13 @@ export default function ContactSection() {
             </svg>
           </div>
 
-          {/* ── Top-Left Floating Profile Card (1:1 Reference) ── */}
+          {/* ── Top-Left Floating Profile Card (1:1 Reference, stacked cleanly on mobile) ── */}
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className="absolute top-4 left-4 sm:top-6 sm:left-6 md:top-8 md:left-8 z-20 max-w-[250px] sm:max-w-[285px] md:max-w-[310px] rounded-2xl bg-white/95 p-3 sm:p-4 backdrop-blur-md border border-black/15 shadow-[0_10px_30px_rgba(0,0,0,0.18)]"
+            className="relative sm:absolute sm:top-6 sm:left-6 md:top-8 md:left-8 z-20 w-full sm:w-auto sm:max-w-[285px] md:max-w-[310px] rounded-2xl bg-white/95 p-3.5 sm:p-4 backdrop-blur-md border border-black/15 shadow-[0_10px_30px_rgba(0,0,0,0.18)]"
           >
             <div className="flex items-start gap-3">
               {/* Profile Avatar */}
@@ -299,12 +271,14 @@ export default function ContactSection() {
           </motion.div>
 
           {/* ── Center Cyan "CONTACT" Button Plaque dengan Interaksi Hover & Parallax ── */}
-          <div className="relative z-10 flex items-center justify-center p-4">
-            <Link href="/contact" className="block focus:outline-none">
-              <motion.button
-                type="button"
+          <div className="relative z-10 flex items-center justify-center py-6 sm:p-4 w-full sm:w-auto">
+            <Link
+              href="/contact"
+              aria-label={t("Go to Contact page", "Ke halaman Kontak")}
+              className="block max-w-full focus:outline-none"
+            >
+              <motion.div
                 ref={buttonRef}
-                data-hide-global-cursor="true"
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => setIsHovered(false)}
                 style={{ x: springX, y: springY }}
@@ -315,8 +289,7 @@ export default function ContactSection() {
                   scale: isHovered ? 1.05 : 1,
                 }}
                 transition={{ type: "spring", stiffness: 350, damping: 20 }}
-                className="relative flex items-center justify-between gap-3 sm:gap-6 md:gap-8 border-[2.5px] sm:border-[3px] px-4 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6 shadow-[4px_4px_0px_#000] sm:shadow-[6px_6px_0px_#000] group cursor-pointer"
-                aria-label="Contact"
+                className="relative flex items-center justify-between max-w-full gap-2.5 sm:gap-6 md:gap-8 border-[2.5px] sm:border-[3px] px-3 sm:px-6 md:px-8 py-3 sm:py-5 md:py-6 shadow-[4px_4px_0px_#000] sm:shadow-[6px_6px_0px_#000] group cursor-pointer"
               >
                 {/* 4 Corner Square Handles (muncul hanya saat di-hover) */}
                 <AnimatePresence>
@@ -353,14 +326,14 @@ export default function ContactSection() {
                 {/* Left Animated Badge */}
                 <HazardBadge isHovered={isHovered} />
 
-                {/* Center Typography "CONTACT" */}
-                <div className="currentColor transition-colors duration-200">
-                  <ContactTypography />
-                </div>
+                {/* Center Typography "CONTACT" / "KONTAK" */}
+                <span className="font-flux text-3xl sm:text-5xl md:text-6xl leading-none tracking-[-0.02em] uppercase select-none transition-colors duration-200">
+                  {t("CONTACT", "KONTAK")}
+                </span>
 
                 {/* Right Animated Badge */}
                 <HazardBadge isHovered={isHovered} />
-              </motion.button>
+              </motion.div>
             </Link>
           </div>
         </div>

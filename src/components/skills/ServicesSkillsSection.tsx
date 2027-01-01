@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ModularSubheading } from "@/components/ui/ModularTypography";
 import { useLanguage } from "@/context/LanguageContext";
@@ -64,6 +64,88 @@ function FolderTabItem({
 export default function ServicesSkillsSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const { t } = useLanguage();
+  const [mobileCategory, setMobileCategory] = useState(0);
+
+  const mobileCategories = [
+    {
+      num: "01",
+      short: "Front-End",
+      title: t("Frontend Web Apps", "Aplikasi Web Frontend"),
+      bg: "bg-[#8DE5FA]",
+      chipBg: "bg-white/75",
+      desc: t(
+        "Modern web interfaces with React, Next.js, TypeScript, Tailwind CSS, and smooth 60fps interactive animations.",
+        "Antarmuka web modern dengan React, Next.js, TypeScript, Tailwind CSS, dan animasi interaktif 60fps."
+      ),
+      items: [
+        "React & Next.js (App Router)",
+        "TypeScript & Modern JavaScript",
+        "Tailwind CSS & Design Systems",
+        "Framer Motion & WebSocket",
+        "State Management & Fetch API",
+        "Responsive & PWA Architecture",
+      ],
+    },
+    {
+      num: "02",
+      short: "Back-End",
+      title: t("Backend & AI Engine", "Backend & AI Engine"),
+      bg: "bg-[#FCE196]",
+      chipBg: "bg-white/75",
+      desc: t(
+        "Scalable server-side architectures, RESTful APIs, Gemini API integrations with fail-safe fallbacks, and middleware.",
+        "Arsitektur server-side scalable, RESTful API, integrasi Gemini API dengan fail-safe, dan middleware."
+      ),
+      items: [
+        "Node.js & Express.js",
+        "Spring Boot & Java",
+        "Laravel & PHP Engine",
+        "Gemini API & Fail-Safe LLM",
+        "RESTful APIs & Middleware",
+        "Supabase & Serverless Data",
+      ],
+    },
+    {
+      num: "03",
+      short: "Database",
+      title: t("Database & Security", "Database & Keamanan"),
+      bg: "bg-[#A9DFBF]",
+      chipBg: "bg-white/75",
+      desc: t(
+        "Relational schema design, query optimization, data integrity, and defensive secure coding.",
+        "Perancangan skema relasional, optimasi query, integritas data, dan secure coding defensif."
+      ),
+      items: [
+        "PostgreSQL & MySQL",
+        "Prisma ORM & Schema Design",
+        "JWT & OAuth 2.0 Protocols",
+        "Role-Based Access Control (RBAC)",
+        "SQL Injection Defense & Hashing",
+        "Google Network Security Cert",
+      ],
+    },
+    {
+      num: "04",
+      short: t("Tools", "Alat"),
+      title: t("Dev Tools & Leadership", "Dev Tools & Kepemimpinan"),
+      bg: "bg-[#FADBD8]",
+      chipBg: "bg-white/75",
+      desc: t(
+        "Docker workflows, Vercel deployments, Git collaboration, and technical leadership at CCI Telkom.",
+        "Workflow Docker, deployment Vercel, kolaborasi Git, serta kepemimpinan tim di CCI Telkom."
+      ),
+      items: [
+        "Docker & Containerization",
+        "Vercel Deployments & CI/CD",
+        "Git & GitHub Collaboration",
+        "Postman, VS Code & Wireshark",
+        "Technical Problem Solving",
+        "Team Leadership (CCI UNITEL)",
+      ],
+    },
+  ];
+
+  const activeMobileCat = mobileCategories[mobileCategory];
 
   // Animasi Rotasi Berdasarkan Scroll
   const { scrollYProgress } = useScroll({
@@ -90,6 +172,57 @@ export default function ServicesSkillsSection() {
       ref={sectionRef}
       className="relative w-full overflow-hidden flex flex-col"
     >
+      {/* Mobile (< md): Compact Tabbed Skills Viewer */}
+      <div className="md:hidden w-full px-5 py-10 space-y-5 bg-white border-t border-neutral-200">
+        <div className="grid grid-cols-2 gap-2">
+          {mobileCategories.map((cat, idx) => {
+            const active = mobileCategory === idx;
+            return (
+              <button
+                key={cat.num}
+                type="button"
+                onClick={() => setMobileCategory(idx)}
+                className={`px-3 py-2.5 font-mono text-xs font-semibold text-left transition-colors cursor-pointer ${
+                  active
+                    ? "bg-[#111212] text-white"
+                    : "bg-[#EDEDED] text-[#111212]"
+                }`}
+              >
+                <span className="opacity-70 mr-1.5">{cat.num}</span>
+                {cat.short}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className={`${activeMobileCat.bg} p-5 space-y-4 transition-colors duration-200`}>
+          <div>
+            <span className="font-mono text-xs font-bold text-neutral-800">
+              ({activeMobileCat.num})
+            </span>
+            <h3 className="text-2xl font-bold tracking-tight text-[#111212] mt-1">
+              {activeMobileCat.title}
+            </h3>
+            <p className="text-sm text-neutral-800 leading-relaxed mt-2">
+              {activeMobileCat.desc}
+            </p>
+          </div>
+
+          <ul className="space-y-2">
+            {activeMobileCat.items.map((item) => (
+              <li
+                key={item}
+                className={`${activeMobileCat.chipBg} px-3.5 py-2.5 font-mono text-xs font-semibold text-[#111212]`}
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Desktop (md+): Full 4 Scroll-Driven Fan Bands (100% preserved) */}
+      <div className="hidden md:flex flex-col w-full">
       {/* =========================================
           BAGIAN 1: FRONT-END & MODERN WEB (CYAN)
           ========================================= */}
@@ -124,7 +257,7 @@ export default function ServicesSkillsSection() {
         </svg>
 
         <div className="relative z-10 mt-6 sm:mt-10 px-4 sm:px-8 md:px-12 flex flex-col items-center">
-          <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center text-center">
+          <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center">
             {/* Badge: (01) beserta Kipas Cyan */}
             <div className="relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-black flex items-center justify-center font-mono text-[13px] font-medium text-black mb-5 sm:mb-6 select-none bg-[#8DE5FA]">
               (01)
@@ -139,7 +272,10 @@ export default function ServicesSkillsSection() {
             </div>
 
             <div className="relative z-10 flex justify-center mb-6 sm:mb-8">
-              <ModularSubheading line1="FRONTEND" line2="WEB APPS" />
+              <ModularSubheading
+                line1={t("FRONTEND", "APLIKASI")}
+                line2={t("WEB APPS", "WEB FRONTEND")}
+              />
             </div>
 
             <p className="relative z-10 text-[15px] sm:text-[17px] text-neutral-900 font-medium max-w-lg leading-snug select-none">
@@ -209,7 +345,7 @@ export default function ServicesSkillsSection() {
         </svg>
 
         <div className="relative z-10 mt-6 sm:mt-10 px-4 sm:px-8 md:px-12 flex flex-col items-center">
-          <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center text-center">
+          <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center">
             {/* Badge: (02) beserta Kipas Kuning */}
             <div className="relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-black flex items-center justify-center font-mono text-[13px] font-medium text-black mb-5 sm:mb-6 select-none bg-[#FCE196]">
               (02)
@@ -224,7 +360,10 @@ export default function ServicesSkillsSection() {
             </div>
 
             <div className="relative z-10 flex justify-center mb-6 sm:mb-8">
-              <ModularSubheading line1="BACKEND" line2="& AI ENGINE" />
+              <ModularSubheading
+                line1="BACKEND"
+                line2={t("& AI ENGINE", "& MESIN AI")}
+              />
             </div>
 
             <p className="relative z-10 text-[15px] sm:text-[17px] text-neutral-900 font-medium max-w-lg leading-snug select-none">
@@ -318,7 +457,7 @@ export default function ServicesSkillsSection() {
         </svg>
 
         <div className="relative z-10 mt-6 sm:mt-10 px-4 sm:px-8 md:px-12 flex flex-col items-center">
-          <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center text-center">
+          <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center">
             {/* Badge: (03) beserta Kipas Mint */}
             <div className="relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-black flex items-center justify-center font-mono text-[13px] font-medium text-black mb-5 sm:mb-6 select-none bg-[#A9DFBF]">
               (03)
@@ -333,7 +472,10 @@ export default function ServicesSkillsSection() {
             </div>
 
             <div className="relative z-10 flex justify-center mb-6 sm:mb-8">
-              <ModularSubheading line1="DATABASE" line2="& SECURITY" />
+              <ModularSubheading
+                line1={t("DATABASE", "BASIS DATA")}
+                line2={t("& SECURITY", "& KEAMANAN")}
+              />
             </div>
 
             <p className="relative z-10 text-[15px] sm:text-[17px] text-neutral-900 font-medium max-w-lg leading-snug select-none">
@@ -427,7 +569,7 @@ export default function ServicesSkillsSection() {
         </svg>
 
         <div className="relative z-10 mt-6 sm:mt-10 px-4 sm:px-8 md:px-12 flex flex-col items-center">
-          <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center text-center">
+          <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center">
             {/* Badge: (04) beserta Kipas Rose */}
             <div className="relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-black flex items-center justify-center font-mono text-[13px] font-medium text-black mb-5 sm:mb-6 select-none bg-[#FADBD8]">
               (04)
@@ -442,7 +584,10 @@ export default function ServicesSkillsSection() {
             </div>
 
             <div className="relative z-10 flex justify-center mb-6 sm:mb-8">
-              <ModularSubheading line1="DEV TOOLS" line2="& LEADERSHIP" />
+              <ModularSubheading
+                line1={t("DEV TOOLS", "ALAT KERJA")}
+                line2={t("& LEADERSHIP", "& KEPEMIMPINAN")}
+              />
             </div>
 
             <p className="relative z-10 text-[15px] sm:text-[17px] text-neutral-900 font-medium max-w-lg leading-snug select-none">
@@ -485,14 +630,14 @@ export default function ServicesSkillsSection() {
               </div>
               <div className="h-[3.5rem]">
                 <FolderTabItem
-                  label="TECHNICAL PROBLEM SOLVING"
+                  label={t("TECHNICAL PROBLEM SOLVING", "PEMECAHAN MASALAH TEKNIS")}
                   bgColor="bg-[#F1948A]"
                   hoverColor="hover:bg-[#E57368]"
                 />
               </div>
               <div className="h-[3.5rem]">
                 <FolderTabItem
-                  label="TEAM LEADERSHIP (CCI UNITEL)"
+                  label={t("TEAM LEADERSHIP (CCI UNITEL)", "KEPEMIMPINAN TIM (CCI UNITEL)")}
                   bgColor="bg-[#F1948A]"
                   hoverColor="hover:bg-[#E57368]"
                 />
@@ -529,6 +674,7 @@ export default function ServicesSkillsSection() {
             />
           ))}
         </svg>
+      </div>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { turso } from "@/lib/turso";
+import { isResendConfigured, sendContactEmail } from "@/lib/email";
 
 interface RateLimitEntry {
   timestamps: number[];
@@ -225,23 +226,39 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 6. Simpan ke database Turso
-    try {
-      if (!turso) {
-        throw new Error("Turso database client is not configured.");
+    // 6. Simpan ke database Turso & kirim notifikasi email via Resend
+    let dbSaved = false;
+    let emailSent = false;
+
+    if (turso) {
+      try {
+        await turso.execute({
+          sql: "INSERT INTO messages (name, email, subject, message, status) VALUES (?, ?, ?, ?, 'unread')",
+          args: [cleanName, cleanEmail, cleanSubject || null, cleanMessage],
+        });
+        dbSaved = true;
+      } catch (dbError) {
+        console.error("Gagal insert pesan ke Turso:", dbError);
       }
-      await turso.execute({
-        sql: "INSERT INTO messages (name, email, subject, message, status) VALUES (?, ?, ?, ?, 'unread')",
-        args: [cleanName, cleanEmail, cleanSubject || null, cleanMessage],
+    }
+
+    if (isResendConfigured()) {
+      const emailResult = await sendContactEmail({
+        name: cleanName,
+        email: cleanEmail,
+        subject: cleanSubject || undefined,
+        message: cleanMessage,
       });
-    } catch (dbError) {
-      console.error("Gagal insert pesan ke Turso:", dbError);
+      emailSent = emailResult.sent;
+    }
+
+    if (!dbSaved && !emailSent) {
       return NextResponse.json(
         {
           success: false,
           error: msg(
-            "Failed to save your message. Please try again later.",
-            "Gagal menyimpan pesan ke database. Silakan coba kembali nanti."
+            "Failed to deliver your message. Please try again later.",
+            "Gagal mengirim pesan. Silakan coba kembali nanti."
           ),
         },
         { status: 500 }

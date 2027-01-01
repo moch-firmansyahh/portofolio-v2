@@ -5,8 +5,10 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { PROJECTS as DEFAULT_PROJECTS } from "@/data/portfolioData";
+import { getLocalizedProject } from "@/data/projectTranslations";
 import type { Project } from "@/types/project";
 import { getProjects } from "@/services/portfolio";
+import { sanitizeImageSrc } from "@/lib/url";
 import { useLanguage } from "@/context/LanguageContext";
 
 /* Font kartu: Menggunakan Inter & DM Mono global dari sistem Nudge Folio */
@@ -47,38 +49,38 @@ const TAB_CLIP_FIRST =
 const TAB_CLIP_REST =
   "polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% 100%, 0 100%)";
 
-export default function ProjectsSection() {
+interface ProjectsSectionProps {
+  initialProjects?: Project[];
+}
+
+export default function ProjectsSection({ initialProjects }: ProjectsSectionProps) {
   const [projectsList, setProjectsList] = useState<Project[]>(
-    DEFAULT_PROJECTS.slice(0, MAX_PROJECTS),
+    (initialProjects && initialProjects.length > 0
+      ? initialProjects
+      : DEFAULT_PROJECTS
+    ).slice(0, MAX_PROJECTS)
   );
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
 
   useEffect(() => {
-    let isMounted = true;
+    if (initialProjects && initialProjects.length > 0) return;
 
-    async function loadDynamicProjects() {
-      try {
-        const liveProjects = await getProjects();
+    let isMounted = true;
+    getProjects()
+      .then((liveProjects) => {
         if (isMounted && liveProjects && liveProjects.length > 0) {
           setProjectsList(liveProjects.slice(0, MAX_PROJECTS));
         }
-      } catch (err) {
-        console.warn(
-          "⚠️ Failed to fetch live projects, staying with static defaults:",
-          err,
-        );
-      }
-    }
-    loadDynamicProjects();
-
-    window.addEventListener("focus", loadDynamicProjects);
+      })
+      .catch(() => {
+        // Keep static defaults
+      });
 
     return () => {
       isMounted = false;
-      window.removeEventListener("focus", loadDynamicProjects);
     };
-  }, []);
+  }, [initialProjects]);
 
   const handleImageError = (id: string) => {
     setImgErrors((prev) => ({ ...prev, [id]: true }));
@@ -172,19 +174,18 @@ export default function ProjectsSection() {
         }
       >
         {projectsList.map((project, index) => {
+          const localized = getLocalizedProject(project, language);
           const theme = THEMES[index % THEMES.length];
           const displayImage = imgErrors[project.id]
             ? FALLBACK_IMAGE
-            : project.image || FALLBACK_IMAGE;
+            : sanitizeImageSrc(project.image, FALLBACK_IMAGE);
 
           const projectNumber = String(index + 1).padStart(2, "0");
-          const projectDate = project.year
-            ? `MAR 19, ${project.year}`
-            : "MAR 19, 2026";
+          const projectDate = (localized.date || localized.year || "2026").toUpperCase();
 
           const pills = [
-            project.category || "STRATEGY",
-            project.tags?.[0],
+            localized.category || "STRATEGY",
+            localized.tags?.[0],
           ].filter(Boolean) as string[];
 
           return (
@@ -231,11 +232,11 @@ export default function ProjectsSection() {
                     </div>
 
                     <h3 className="mb-[0.3em] text-[2.8em] font-medium leading-[1.05] tracking-[-0.03em] sm:text-[3.3em] lg:text-[3.7em]">
-                      {project.title}
+                      {localized.title}
                     </h3>
 
                     <p className="mb-[1.6em] max-w-[22em] text-[1.1em] leading-[1.4]">
-                      {project.subtitle || project.description}
+                      {localized.subtitle || localized.description}
                     </p>
 
                     <Link
@@ -264,11 +265,16 @@ export default function ProjectsSection() {
                 </div>
 
                 {/* Kolom kanan: gambar mengisi penuh tinggi kartu */}
-                <div className="relative aspect-[4/3] lg:aspect-auto">
+                <Link
+                  href={`/projects/${project.id}`}
+                  data-cursor-see="true"
+                  aria-label={`${t("View project", "Lihat proyek")}: ${localized.title}`}
+                  className="relative block aspect-[4/3] lg:aspect-auto"
+                >
                   <div className="absolute inset-0 overflow-hidden border-2 border-[var(--ink)] bg-neutral-900">
                     <Image
                       src={displayImage}
-                      alt={project.title}
+                      alt={localized.title}
                       fill
                       sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover"
@@ -305,7 +311,7 @@ export default function ProjectsSection() {
                       IMAGE.JPG
                     </span>
                   </div>
-                </div>
+                </Link>
               </div>
             </article>
           );

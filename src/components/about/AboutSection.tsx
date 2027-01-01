@@ -37,19 +37,20 @@ function ExperienceNavIcon({ className = "" }: { className?: string }) {
   );
 }
 
+const TAB_INDEX_MAP = { bio: 0, story: 1, experience: 2 } as const;
+
 export default function AboutSection() {
   const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<"bio" | "story" | "experience">("bio");
   const [isDockHovered, setIsDockHovered] = useState(false);
 
   // Direction tracking for odometer vertical roll ticker (1 = down, -1 = up)
-  const tabIndexMap = { bio: 0, story: 1, experience: 2 } as const;
   const prevActiveTabRef = useRef<"bio" | "story" | "experience">(activeTab);
   const [scrollDirection, setScrollDirection] = useState<number>(1);
 
   useEffect(() => {
-    const prevIndex = tabIndexMap[prevActiveTabRef.current];
-    const currentIndex = tabIndexMap[activeTab];
+    const prevIndex = TAB_INDEX_MAP[prevActiveTabRef.current];
+    const currentIndex = TAB_INDEX_MAP[activeTab];
     if (currentIndex !== prevIndex) {
       setScrollDirection(currentIndex > prevIndex ? 1 : -1);
       prevActiveTabRef.current = activeTab;
@@ -251,7 +252,7 @@ export default function AboutSection() {
             exit={{ opacity: 0, y: 20 }}
             className="md:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 select-none max-w-[92vw]"
           >
-            <div className="flex items-center gap-1 p-1 bg-white/95 backdrop-blur-md border-2 border-black rounded-full shadow-[3px_3px_0px_#000]">
+            <div className="flex items-center gap-1 p-1 bg-white/95 backdrop-blur-md border border-neutral-300 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
               {dockTabs.map((tab) => {
                 const isActive = activeTab === tab.id;
                 return (
@@ -275,7 +276,7 @@ export default function AboutSection() {
       </AnimatePresence>
 
       {/* ─── Main Content Canvas ─── */}
-      <div className="relative z-10 max-w-4xl mx-auto px-4 pl-24 sm:pl-32 md:pl-36 lg:px-8 flex flex-col gap-24 md:gap-32">
+      <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 md:pl-36 md:pr-8 lg:px-8 pb-24 md:pb-0 flex flex-col gap-20 md:gap-32">
         {/* 1. SECTION: MAIN BIO */}
         <AboutBioSection ref={bioRef} />
 

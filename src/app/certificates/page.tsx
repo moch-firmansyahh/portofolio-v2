@@ -4,6 +4,7 @@ import MeasurementRuler from "@/components/layout/MeasurementRuler";
 import Footer from "@/components/layout/Footer";
 import CertificatesGallerySection from "@/components/certificates/CertificatesGallerySection";
 import LetsTalkSection from "@/components/home/LetsTalkSection";
+import ContactSection from "@/components/home/ContactSection";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -11,8 +12,6 @@ export const metadata: Metadata = {
   description:
     "Explore the verified professional certifications, national hackathon awards, and engineering credentials of Moch. Firmansyah in Cloud Architecture, AI, Cyber Security, and Web Engineering.",
 };
-
-export const dynamic = "force-dynamic";
 
 export default function CertificatesPage() {
   return (
@@ -27,8 +26,9 @@ export default function CertificatesPage() {
           {/* Certificate Cards Gallery with Filter & Modal */}
           <CertificatesGallerySection />
 
-          {/* Let's Talk CTA Section (Matching Nudge Folio Blog bottom CTA) */}
+          {/* Let's Talk & Contact CTA Sections */}
           <LetsTalkSection />
+          <ContactSection />
         </main>
 
         <Footer />

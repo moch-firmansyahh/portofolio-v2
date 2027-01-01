@@ -1,344 +1,303 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import { motion, useMotionValue, useSpring, AnimatePresence } from "framer-motion";
+import React, { useMemo, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
-import { ModularTitle } from "@/components/ui/ModularTypography";
-import { playBubblePop, playCombo } from "@/components/playground/audioEffects";
-import {
-  Coffee,
-  Rocket,
-  Heart,
-  Gamepad2,
-  Sparkles,
-  Zap,
-  Star,
-} from "lucide-react";
+import { getExperienceAnchorId } from "@/components/experience/ExperienceTimelineSection";
+import type { ExperienceItem } from "@/types/experience";
+import { ArrowDown } from "lucide-react";
 
-type MoodKey = "coffee" | "code" | "chill" | "retro";
-
-interface SparkParticle {
-  id: number;
-  x: number;
-  y: number;
-  color: string;
-  type: "star" | "sparkle" | "heart" | "zap";
+interface ExperienceHeroProps {
+  experiences?: ExperienceItem[];
 }
 
-/**
- * Supercharged Interactive Mascot: "Byte" the Blueprint Companion Robot
- * Cleaned up with vector Lucide icons, expressive spring physics, and charming sounds.
- */
-function CuteMascot() {
-  const { t } = useLanguage();
-  const mascotRef = useRef<HTMLDivElement>(null);
-  const [isBlinking, setIsBlinking] = useState(false);
-  const [mood, setMood] = useState<MoodKey>("coffee");
-  const [sparks, setSparks] = useState<SparkParticle[]>([]);
+interface StationMeta {
+  exp: ExperienceItem;
+  anchorId: string;
+  yearTag: string;
+  shortLabel: string;
+  shortRole: string;
+  localizedRole: string;
+  localizedPeriod: string;
+  isOngoing: boolean;
+}
 
-  const moods: Record<
-    MoodKey,
-    {
-      quote: string;
-      color: string;
-      eyeColor: string;
-      mouth: string;
-      tag: string;
-      icon: React.ComponentType<{ className?: string }>;
-      accentBg: string;
-    }
-  > = {
-    coffee: {
-      quote: t("Fueled by Arabica & midnight commits!", "Ditenagai Kopi Hitam & ngoding malam!"),
-      color: "#00C2FF",
-      eyeColor: "#10B981",
-      mouth: "rounded-full border-b-2 border-[#EDB22E]",
-      tag: t("COFFEE FUEL", "KOPI MALAM"),
-      icon: Coffee,
-      accentBg: "bg-[#EDB22E]",
-    },
-    code: {
-      quote: t("Clean components & zero-bug mindset!", "Komponen bersih & zero-bug mindset!"),
-      color: "#FFE600",
-      eyeColor: "#00C2FF",
-      mouth: "w-3 h-1 bg-[#171717] rounded-xs",
-      tag: t("TURBO CODE", "KODE NGEBUT"),
-      icon: Rocket,
-      accentBg: "bg-[#00C2FF]",
-    },
-    chill: {
-      quote: t("Designing with love, motion & pixels!", "Mendesain penuh cinta, animasi & piksel!"),
-      color: "#F472B6",
-      eyeColor: "#F43F5E",
-      mouth: "rounded-full border-b-2 border-white",
-      tag: t("CHILL VIBES", "SANTAI BERKARYA"),
-      icon: Heart,
-      accentBg: "bg-[#FFF275]",
-    },
-    retro: {
-      quote: t("8-bit arcade spirit running at 60 FPS!", "Semangat arcade ngeluncur 60 FPS!"),
-      color: "#A855F7",
-      eyeColor: "#FFE600",
-      mouth: "w-4 h-1 border-b-2 border-[#00C2FF]",
-      tag: t("RETRO 60 FPS", "RETRO 60 FPS"),
-      icon: Gamepad2,
-      accentBg: "bg-[#10B981]",
-    },
-  };
-
-  // Mouse Pupil Tracking
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const pupilX = useSpring(mouseX, { stiffness: 220, damping: 20 });
-  const pupilY = useSpring(mouseY, { stiffness: 220, damping: 20 });
-
-  useEffect(() => {
-    const handleMove = (e: MouseEvent) => {
-      if (!mascotRef.current) return;
-      const rect = mascotRef.current.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-      const dx = e.clientX - centerX;
-      const dy = e.clientY - centerY;
-      const angle = Math.atan2(dy, dx);
-      const dist = Math.min(Math.hypot(dx, dy) / 30, 6);
-      mouseX.set(Math.cos(angle) * dist);
-      mouseY.set(Math.sin(angle) * dist);
-    };
-
-    window.addEventListener("mousemove", handleMove);
-
-    // Periodic Blink
-    const blinkTimer = setInterval(() => {
-      setIsBlinking(true);
-      setTimeout(() => setIsBlinking(false), 140);
-    }, 3600);
-
-    return () => {
-      window.removeEventListener("mousemove", handleMove);
-      clearInterval(blinkTimer);
-    };
-  }, [mouseX, mouseY]);
-
-  const handleMascotClick = () => {
-    const moodKeys: MoodKey[] = ["coffee", "code", "chill", "retro"];
-    const nextMood = moodKeys[(moodKeys.indexOf(mood) + 1) % moodKeys.length];
-    setMood(nextMood);
-    playCombo(true);
-
-    const particleTypes: SparkParticle["type"][] = ["star", "sparkle", "heart", "zap"];
-    const colors = ["#FFE600", "#00C2FF", "#F472B6", "#10B981", "#EDB22E"];
-
-    const newSparks: SparkParticle[] = Array.from({ length: 6 }).map((_, i) => ({
-      id: Date.now() + i,
-      x: (Math.random() - 0.5) * 120,
-      y: -Math.random() * 70 - 25,
-      color: colors[i % colors.length],
-      type: particleTypes[i % particleTypes.length],
-    }));
-
-    setSparks(newSparks);
-    setTimeout(() => setSparks([]), 900);
-  };
-
-  const currentMood = moods[mood];
-  const MoodIcon = currentMood.icon;
-
-  return (
-    <div className="relative flex flex-col items-center mt-5 mb-2 select-none">
-      {/* Speech Bubble */}
-      <motion.button
-        type="button"
-        onClick={handleMascotClick}
-        whileHover={{ scale: 1.04, y: -2 }}
-        whileTap={{ scale: 0.96 }}
-        className="relative mb-3.5 px-4 py-2 bg-white border-2 border-black font-mono text-xs font-black text-neutral-900 shadow-[4px_4px_0px_#000] cursor-pointer group flex items-center gap-2.5 transition-transform"
-      >
-        <span className="flex items-center gap-1.5">
-          <MoodIcon className="w-4 h-4 text-neutral-900" />
-          <span>{currentMood.quote}</span>
-        </span>
-        <span
-          className={`text-[10px] px-2 py-0.5 border border-black font-mono font-bold uppercase tracking-wider ${currentMood.accentBg} text-neutral-900`}
-        >
-          {currentMood.tag}
-        </span>
-        {/* Pointer tip */}
-        <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-b-2 border-r-2 border-black rotate-45" />
-      </motion.button>
-
-      {/* Mascot Robot Body with Waving Arms */}
-      <div className="relative flex items-center justify-center">
-        {/* Left Waving Arm */}
-        <motion.div
-          animate={{ rotate: [-20, 20, -20] }}
-          transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-          className="w-3 h-8 bg-neutral-900 border-2 border-black rounded-full origin-top mr-1 shadow-xs"
-        />
-
-        {/* Robot Head / Body */}
-        <motion.div
-          ref={mascotRef}
-          onClick={handleMascotClick}
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.92 }}
-          animate={{ y: [-4, 4, -4] }}
-          transition={{ repeat: Infinity, duration: 2.8, ease: "easeInOut" }}
-          style={{ backgroundColor: currentMood.color }}
-          className="relative w-22 h-19 border-2 border-black shadow-[5px_5px_0px_#000] rounded-2xl flex flex-col items-center justify-center cursor-pointer p-2 transition-colors duration-300"
-        >
-          {/* Antenna with Pulsing Beacon */}
-          <div className="absolute -top-4.5 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
-            <motion.div
-              animate={{ scale: [1, 1.3, 1] }}
-              transition={{ repeat: Infinity, duration: 1.2 }}
-              className="w-3.5 h-3.5 rounded-full bg-[#EDB22E] border-2 border-black shadow-xs"
-            />
-            <div className="w-1.5 h-2.5 bg-black" />
-          </div>
-
-          {/* Mascot Face Screen */}
-          <div className="w-full h-12 bg-neutral-950 rounded-lg flex items-center justify-around px-2 py-1 relative overflow-hidden">
-            {/* Left Eye */}
-            <div
-              style={{ backgroundColor: currentMood.eyeColor }}
-              className="relative w-4.5 h-5.5 rounded-full overflow-hidden flex items-center justify-center transition-colors duration-300"
-            >
-              {isBlinking ? (
-                <div className="w-full h-0.5 bg-black" />
-              ) : (
-                <motion.div
-                  style={{ x: pupilX, y: pupilY }}
-                  className="w-2.5 h-2.5 rounded-full bg-black"
-                />
-              )}
-            </div>
-
-            {/* Mouth */}
-            <div className={`w-2.5 h-1.5 ${currentMood.mouth}`} />
-
-            {/* Right Eye */}
-            <div
-              style={{ backgroundColor: currentMood.eyeColor }}
-              className="relative w-4.5 h-5.5 rounded-full overflow-hidden flex items-center justify-center transition-colors duration-300"
-            >
-              {isBlinking ? (
-                <div className="w-full h-0.5 bg-black" />
-              ) : (
-                <motion.div
-                  style={{ x: pupilX, y: pupilY }}
-                  className="w-2.5 h-2.5 rounded-full bg-black"
-                />
-              )}
-            </div>
-          </div>
-
-          {/* Cheerful Blush Cheeks */}
-          <div className="absolute bottom-1.5 left-2.5 w-2.5 h-1.5 bg-[#E11D5A] rounded-full opacity-80" />
-          <div className="absolute bottom-1.5 right-2.5 w-2.5 h-1.5 bg-[#E11D5A] rounded-full opacity-80" />
-        </motion.div>
-
-        {/* Right Waving Arm */}
-        <motion.div
-          animate={{ rotate: [20, -20, 20] }}
-          transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-          className="w-3 h-8 bg-neutral-900 border-2 border-black rounded-full origin-top ml-1 shadow-xs"
-        />
-      </div>
-
-      {/* Floating Vector Sparks Particles (Clean Lucide SVGs, no OS emojis) */}
-      <AnimatePresence>
-        {sparks.map((spark) => (
-          <motion.div
-            key={spark.id}
-            initial={{ opacity: 1, scale: 0.6, x: 0, y: 0 }}
-            animate={{
-              opacity: 0,
-              scale: 1.4,
-              x: spark.x,
-              y: spark.y,
-            }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.85, ease: "easeOut" }}
-            style={{ color: spark.color }}
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-50 select-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.2)]"
-          >
-            {spark.type === "star" && <Star className="w-5 h-5 fill-current" />}
-            {spark.type === "sparkle" && <Sparkles className="w-5 h-5" />}
-            {spark.type === "heart" && <Heart className="w-5 h-5 fill-current" />}
-            {spark.type === "zap" && <Zap className="w-5 h-5 fill-current" />}
-          </motion.div>
-        ))}
-      </AnimatePresence>
-
-      {/* Click prompt note */}
-      <span
-        style={{ fontFamily: "var(--font-caveat), cursive" }}
-        className="text-xs sm:text-sm text-neutral-600 font-semibold mt-2.5"
-      >
-        {t("click Byte to cycle moods & sound! ✦", "klik Byte untuk ganti ekspresi & suara! ✦")}
-      </span>
-    </div>
+function isOngoingPeriod(period: string): boolean {
+  const lower = period.toLowerCase();
+  return ["present", "sekarang", "current", "saat ini", "now", "skrg"].some((kw) =>
+    lower.includes(kw)
   );
 }
 
-export default function ExperienceHeroSection() {
+function extractYearTag(period: string, ongoing: boolean): string {
+  if (ongoing) return "NOW";
+  const match = period.match(/\b(19\d\d|20\d\d)\b/);
+  return match ? match[1] : period.split("–")[0].split("-")[0].trim() || "LOG";
+}
+
+function FigmaCareerBar({ experiences }: { experiences: ExperienceItem[] }) {
+  const { t } = useLanguage();
+
+  const stations = useMemo<StationMeta[]>(() => {
+    // Reverse so progression flows chronologically left-to-right (oldest → newest)
+    return [...experiences].reverse().map((exp, idx) => {
+      const c = (exp.company || "").toLowerCase();
+      const r = (exp.role || "").toLowerCase();
+      const ongoing = isOngoingPeriod(exp.period || "");
+      const yearTag = extractYearTag(exp.period || "", ongoing);
+
+      let shortLabel = (exp.company || "Station").split(/\s+/).slice(0, 2).join(" ");
+      let shortRole = exp.role || "";
+      let localizedRole = exp.role || "";
+      let localizedPeriod = exp.period || "";
+
+      if (c.includes("reacteev") || (exp.type && exp.type.toLowerCase() === "work")) {
+        shortLabel = "Reacteev";
+        shortRole = t("Full Stack Intern", "Magang Full Stack");
+        localizedRole = t("Full Stack Developer Intern", "Magang Full Stack Developer");
+        localizedPeriod = t("Nov 2026 – Present", "Nov 2026 – Sekarang");
+      } else if (r.includes("kepala") || r.includes("head") || r.includes("lead")) {
+        shortLabel = "CCI Web Lead";
+        shortRole = t("Head of Web Dev", "Kadiv Web Dev");
+        localizedRole = t("Head of Web Development Division", "Kepala Divisi Web Development");
+        localizedPeriod = t("Nov 2026 – Present", "Nov 2026 – Sekarang");
+      } else if (c.includes("central computer") || c.includes("cci")) {
+        shortLabel = "CCI Front-End";
+        shortRole = t("Study Group FE", "Study Group FE");
+        localizedRole = t("Front-End Web Developer Study Group", "Study Group Front-End Web Developer");
+        localizedPeriod = "Feb 2026 – Nov 2026";
+      } else if (c.includes("laboratory") || c.includes("cps")) {
+        shortLabel = "CPS Lab";
+        shortRole = t("Full Stack SG", "SG Full Stack");
+        localizedRole = t("Full Stack Web Developer Study Group", "Study Group Full Stack Web Developer");
+        localizedPeriod = t("Nov 2025 – Dec 2025", "Nov 2025 – Des 2025");
+      } else if (c.includes("gdg")) {
+        shortLabel = "GDGoC";
+        shortRole = t("Web Dev SG", "SG Web Dev");
+        localizedRole = t("Web Developer Study Group", "Study Group Web Developer");
+        localizedPeriod = "Nov 2024 – Jun 2025";
+      }
+
+      return {
+        exp,
+        anchorId: getExperienceAnchorId(exp, idx),
+        yearTag,
+        shortLabel,
+        shortRole,
+        localizedRole,
+        localizedPeriod,
+        isOngoing: ongoing,
+      };
+    });
+  }, [experiences, t]);
+
+  const [inspectedIndex, setInspectedIndex] = useState<number>(
+    Math.max(0, experiences.length - 1)
+  );
+
+  if (stations.length === 0) return null;
+
+  const safeIndex = Math.min(inspectedIndex, stations.length - 1);
+  const activeStation = stations[safeIndex];
+  const ongoingCount = stations.filter((s) => s.isOngoing).length;
+
+  const handleJump = (anchorId: string) => {
+    window.dispatchEvent(
+      new CustomEvent("experience-jump-to", { detail: { anchorId } })
+    );
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, delay: 0.12, ease: "easeOut" }}
+      className="relative w-full border-2 border-[#00C2FF] bg-white p-5 sm:p-7 pt-8 shadow-sm text-left"
+    >
+      {/* 4 Figma Corner Handles */}
+      <div className="w-2.5 h-2.5 bg-white border border-[#00C2FF] absolute -top-1.5 -left-1.5 z-20 pointer-events-none" />
+      <div className="w-2.5 h-2.5 bg-white border border-[#00C2FF] absolute -top-1.5 -right-1.5 z-20 pointer-events-none" />
+      <div className="w-2.5 h-2.5 bg-white border border-[#00C2FF] absolute -bottom-1.5 -left-1.5 z-20 pointer-events-none" />
+      <div className="w-2.5 h-2.5 bg-white border border-[#00C2FF] absolute -bottom-1.5 -right-1.5 z-20 pointer-events-none" />
+
+      {/* Top-Left Figma Tag */}
+      <div className="absolute -top-3.5 left-4 bg-[#00C2FF] text-[#111212] font-mono text-[11px] font-black px-2.5 py-0.5 tracking-wider uppercase select-none shadow-xs">
+        {t("JOURNEY 2024 – NOW", "PERJALANAN 2024 – SEKARANG")}
+      </div>
+
+      {/* Subtle Summary Row */}
+      <div className="flex flex-wrap items-center justify-end gap-2 mb-5 text-xs font-mono text-neutral-500">
+        <div className="flex items-center gap-2">
+          {ongoingCount > 0 && (
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#A9DFBF]/50 text-[#0D4834] font-semibold">
+              {ongoingCount} {t("Active", "Aktif")}
+            </span>
+          )}
+          <span className="px-2.5 py-0.5 bg-[#EDEDED] text-[#111212] font-semibold">
+            {stations.length} {t("Milestones", "Tahap")}
+          </span>
+        </div>
+      </div>
+
+      {/* Horizontal Career Track */}
+      <div className="overflow-x-auto scrollbar-none pb-1">
+        <div className="relative min-w-[540px] flex items-start justify-between gap-3 pt-1">
+          {/* Sleek Cyan Line */}
+          <div className="absolute left-[10%] right-[10%] top-[41px] h-0.5 bg-[#00C2FF]/35 pointer-events-none overflow-hidden">
+            <motion.div
+              animate={{ left: ["-20%", "120%"] }}
+              transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute top-0 bottom-0 w-24 bg-gradient-to-r from-transparent via-[#00C2FF] to-transparent"
+            />
+          </div>
+
+          {stations.map((station, idx) => {
+            const isActive = idx === safeIndex;
+
+            return (
+              <button
+                key={station.anchorId}
+                type="button"
+                onMouseEnter={() => setInspectedIndex(idx)}
+                onFocus={() => setInspectedIndex(idx)}
+                onClick={() => handleJump(station.anchorId)}
+                className="relative z-10 flex-1 flex flex-col items-center text-center group cursor-pointer focus:outline-none select-none"
+              >
+                {/* Year / Status Pill */}
+                <span
+                  className={`mb-3 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-1 ${
+                    station.isOngoing
+                      ? "bg-[#FEF08A] text-[#111212]"
+                      : isActive
+                      ? "bg-[#111212] text-white"
+                      : "bg-[#EDEDED] text-neutral-700 group-hover:bg-neutral-200"
+                  }`}
+                >
+                  {station.isOngoing ? t("NOW", "KINI") : station.yearTag}
+                </span>
+
+                {/* Clean Circular Node Dot */}
+                <motion.div
+                  animate={{ scale: isActive ? 1.25 : 1 }}
+                  transition={{ type: "spring", stiffness: 380, damping: 24 }}
+                  className={`w-4 h-4 rounded-full transition-shadow ${
+                    isActive
+                      ? "bg-[#00C2FF] ring-4 ring-[#00C2FF]/25"
+                      : station.isOngoing
+                      ? "bg-[#2FBC81] group-hover:ring-4 group-hover:ring-[#2FBC81]/20"
+                      : "bg-[#111212] group-hover:bg-[#00C2FF]"
+                  }`}
+                />
+
+                {/* Label */}
+                <span className="mt-3 font-sans text-xs sm:text-[13px] font-semibold text-[#111212] leading-tight">
+                  {station.shortLabel}
+                </span>
+                <span className="mt-0.5 font-sans text-[11px] text-neutral-500 leading-tight">
+                  {station.shortRole}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Bottom Inspector Strip */}
+      <div className="mt-5 pt-4 border-t border-neutral-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeStation.anchorId}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.16 }}
+            className="min-w-0 flex-1"
+          >
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <span className="font-sans text-sm font-bold text-[#111212]">
+                {activeStation.localizedRole}
+              </span>
+              <span className="text-neutral-400 text-xs">·</span>
+              <span className="font-mono text-xs text-neutral-600">
+                {activeStation.exp.company}
+              </span>
+            </div>
+
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+              <span className="px-2 py-0.5 bg-[#F8F9FA] font-mono text-[11px] text-neutral-600 mr-1">
+                {activeStation.localizedPeriod}
+              </span>
+              {activeStation.exp.technologies?.slice(0, 3).map((tech) => (
+                <span
+                  key={tech}
+                  className="px-2 py-0.5 bg-[#EDEDED] font-mono text-[11px] text-neutral-800"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+        <button
+          type="button"
+          onClick={() => handleJump(activeStation.anchorId)}
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#111212] text-white hover:bg-[#00C2FF] hover:text-[#111212] font-mono text-xs font-semibold uppercase tracking-wider transition-colors shrink-0 cursor-pointer"
+        >
+          <span>{t("Jump to milestone", "Lompat ke tahap")}</span>
+          <ArrowDown className="w-3.5 h-3.5" />
+        </button>
+      </div>
+    </motion.div>
+  );
+}
+
+export default function ExperienceHeroSection({ experiences = [] }: ExperienceHeroProps) {
   const { t } = useLanguage();
 
   return (
-    <section className="relative pt-12 pb-6 sm:pt-16 sm:pb-8 overflow-hidden font-sans">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10 flex flex-col items-center text-center">
-        {/* 1. Handwritten Accent Tag with SVG Sketch */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="mb-4 sm:mb-5 flex flex-col items-center"
-        >
-          <motion.span
-            whileHover={{ scale: 1.05, rotate: 1 }}
-            style={{ fontFamily: "var(--font-caveat), cursive" }}
-            className="text-2xl sm:text-3xl md:text-4xl text-neutral-800 font-semibold tracking-wide cursor-default"
-          >
-            {t("learning roadmap & career journey!", "peta perjalanan belajar & pengalaman!")}
-          </motion.span>
-          <motion.svg
-            viewBox="0 0 120 12"
-            fill="none"
-            className="mt-1 w-24 sm:w-32 text-neutral-800"
-            aria-hidden="true"
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <path
-              d="M3 4 Q 30 1, 60 4 T 117 3"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
-            <path
-              d="M10 9 Q 36 7, 70 9 T 110 8"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
-          </motion.svg>
-        </motion.div>
+    <section className="relative w-full pt-12 pb-8 sm:pt-16 sm:pb-10 font-sans">
+      <div className="w-full max-w-5xl mx-auto px-6 sm:px-10 space-y-10 sm:space-y-12">
+        {/* 1. Left-aligned Editorial Header matching Projects & Certificates */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <motion.span
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              style={{ fontFamily: "var(--font-caveat), cursive" }}
+              className="block text-2xl sm:text-3xl text-neutral-800 font-semibold tracking-wide mb-2"
+            >
+              {t("learning roadmap & career journey", "peta perjalanan belajar & pengalaman")}
+            </motion.span>
+            <motion.h1
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.05 }}
+              className="font-flux text-[clamp(2.5rem,10.5vw,7rem)] font-black text-[#111212] leading-[0.82] tracking-[-0.03em] uppercase select-none text-left"
+            >
+              {t("EXPERIENCE", "PENGALAMAN")}
+            </motion.h1>
+          </div>
 
-        {/* 2. Modular Vector Typography: EXPERIENCE */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          whileHover={{ scale: 1.02 }}
-          transition={{ duration: 0.5, delay: 0.1, type: "spring", stiffness: 280, damping: 20 }}
-          className="flex justify-center items-center w-full my-3 sm:my-5 cursor-default select-none"
-        >
-          <ModularTitle text="EXPERIENCE" />
-        </motion.div>
+          {/* Subtle Pastel Sticky Note matching ProjectsSection */}
+          <motion.div
+            initial={{ opacity: 0, rotate: -4, y: 10 }}
+            animate={{ opacity: 1, rotate: -2, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.12 }}
+            className="max-w-[280px] bg-[#F6DCA0] px-5 py-4 text-left text-sm leading-snug text-neutral-900 shadow-[0_1px_2px_rgba(0,0,0,0.06)] shrink-0"
+          >
+            {t(
+              "From campus study groups to full-stack internships and leading a web dev division.",
+              "Dari study group kampus hingga magang full-stack dan memimpin divisi web development."
+            )}
+          </motion.div>
+        </div>
 
-        {/* 3. Supercharged Interactive Companion Mascot */}
-        <CuteMascot />
+        {/* 2. Clean Figma Selection Career Bar (Desktop/Tablet only to keep mobile direct) */}
+        <div className="hidden md:block">
+          <FigmaCareerBar experiences={experiences} />
+        </div>
       </div>
     </section>
   );

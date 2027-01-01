@@ -4,6 +4,7 @@ export interface ContactMessagePayload {
   subject?: string;
   message: string;
   botField?: string; // Honeypot field
+  language?: "EN" | "ID";
 }
 
 export interface ContactApiResponse {

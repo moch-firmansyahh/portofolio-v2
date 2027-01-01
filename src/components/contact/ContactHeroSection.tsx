@@ -3,18 +3,22 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
-import { Copy, Check, Clock } from "lucide-react";
-import { ModularTitle } from "@/components/ui/ModularTypography";
-import { playBubblePop } from "@/components/playground/audioEffects";
+import { PERSONAL_INFO } from "@/data/portfolioData";
+import { Copy, Check } from "lucide-react";
 
-export default function ContactHeroSection() {
+interface ContactHeroProps {
+  userEmail?: string;
+}
+
+export default function ContactHeroSection({
+  userEmail = PERSONAL_INFO.email,
+}: ContactHeroProps) {
   const { t } = useLanguage();
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [currentTime, setCurrentTime] = useState("");
 
-  const email = "firmanajah366@gmail.com";
+  const email = userEmail;
 
-  // Live Local Time in Bandung (UTC+7)
   useEffect(() => {
     const updateTime = () => {
       const now = new Date();
@@ -32,88 +36,62 @@ export default function ContactHeroSection() {
   }, []);
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText(email);
-    setCopiedEmail(true);
-    playBubblePop(1.4, true);
-    setTimeout(() => setCopiedEmail(false), 2000);
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      navigator.clipboard
+        .writeText(email)
+        .then(() => {
+          setCopiedEmail(true);
+          setTimeout(() => setCopiedEmail(false), 2000);
+        })
+        .catch(() => {});
+    }
   };
 
   return (
-    <section className="relative pt-12 pb-8 sm:pt-16 sm:pb-12 overflow-hidden font-sans">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10 flex flex-col items-center text-center">
-        {/* 1. Handwritten Accent Tag with SVG Sketch */}
-        <motion.div
+    <section className="relative w-full pt-12 pb-6 sm:pt-16 sm:pb-8 font-sans">
+      <div className="w-full max-w-5xl mx-auto px-6 sm:px-10">
+        {/* Handwritten Accent */}
+        <motion.span
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          style={{ fontFamily: "var(--font-caveat), cursive" }}
+          className="block text-2xl sm:text-3xl text-neutral-800 font-semibold tracking-wide mb-2"
+        >
+          {t("let's build something thoughtful together", "mari ciptakan karya bermanfaat bersama")}
+        </motion.span>
+
+        {/* Left-aligned Display Title matching Projects & Certificates */}
+        <motion.h1
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="mb-4 sm:mb-5 flex flex-col items-center"
+          transition={{ duration: 0.45, delay: 0.05 }}
+          className="font-flux text-[clamp(2.75rem,11.5vw,7rem)] font-black text-[#111212] leading-[0.82] tracking-[-0.03em] uppercase select-none text-left"
         >
-          <span
-            style={{ fontFamily: "var(--font-caveat), cursive" }}
-            className="text-2xl sm:text-3xl md:text-4xl text-neutral-800 font-semibold tracking-wide cursor-default"
-          >
-            {t("let's build something epic together!", "mari ciptakan karya hebat bersama!")}
-          </span>
-          <motion.svg
-            viewBox="0 0 120 12"
-            fill="none"
-            className="mt-1 w-24 sm:w-32 text-neutral-800"
-            aria-hidden="true"
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <path
-              d="M3 4 Q 30 1, 60 4 T 117 3"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
-            <path
-              d="M10 9 Q 36 7, 70 9 T 110 8"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
-          </motion.svg>
-        </motion.div>
+          {t("CONTACT", "KONTAK")}
+        </motion.h1>
 
-        {/* 2. Perfectly Centered Modular Vector Typography: CONTACT */}
+        {/* Clean Status & Quick Email Row matching Home HeroSection */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          whileHover={{ scale: 1.02 }}
-          transition={{ duration: 0.5, delay: 0.1, type: "spring", stiffness: 280, damping: 20 }}
-          className="flex justify-center items-center w-full my-3 sm:my-5 cursor-default select-none"
-        >
-          <ModularTitle text="CONTACT" />
-        </motion.div>
-
-        {/* 3. Clean Status Badges & Quick Info Chips */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 mt-4 select-none"
+          transition={{ duration: 0.45, delay: 0.12 }}
+          className="mt-6 flex flex-wrap items-center gap-3 sm:gap-4 select-none"
         >
-          {/* Time Zone & Live Clock */}
-          <div className="flex items-center gap-2 px-3.5 py-1.5 bg-white border-2 border-black font-mono text-xs font-bold text-neutral-800 shadow-[2px_2px_0px_#000]">
-            <Clock className="w-3.5 h-3.5 text-neutral-600" />
-            <span>BANDUNG, ID // {currentTime || "WIB (UTC+7)"}</span>
-          </div>
+          <span className="inline-flex items-center font-mono text-xs font-semibold text-neutral-800 tracking-wider uppercase">
+            <span>BANDUNG, ID · {currentTime || "WIB (UTC+7)"}</span>
+          </span>
 
-          {/* 1-Click Copy Email Pill */}
-          <motion.button
+          <button
+            type="button"
             onClick={handleCopyEmail}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#FFF275] hover:bg-[#FFE600] border-2 border-black font-mono text-xs font-bold text-neutral-900 shadow-[2px_2px_0px_#000] cursor-pointer"
-            title="Click to copy email"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#FBE5A2] hover:bg-[#F5DDA1] text-[#111212] font-mono text-xs font-semibold transition-colors cursor-pointer"
+            title={t("Click to copy email", "Klik untuk salin email")}
           >
             {copiedEmail ? (
               <>
-                <Check className="w-3.5 h-3.5 text-[#047857]" />
-                <span className="text-[#047857] font-black">{t("COPIED TO CLIPBOARD!", "TERSALIN KE CLIPBOARD!")}</span>
+                <Check className="w-3.5 h-3.5 text-[#0D4834]" />
+                <span>{t("Copied to clipboard!", "Tersalin!")}</span>
               </>
             ) : (
               <>
@@ -121,7 +99,7 @@ export default function ContactHeroSection() {
                 <span>{email}</span>
               </>
             )}
-          </motion.button>
+          </button>
         </motion.div>
       </div>
     </section>
