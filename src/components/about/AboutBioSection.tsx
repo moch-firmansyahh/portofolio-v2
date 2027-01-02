@@ -99,8 +99,8 @@ const AboutBioSection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement
           <div className="space-y-5 text-sm sm:text-base leading-relaxed text-neutral-800 mb-10 relative">
             <p>
               {t(
-                "I focus on Software Engineering and full-stack web development with React, Next.js, TypeScript, Python, and Go. Currently interning as a Full Stack Developer at Reacteev, leading the Web Development division at CCI UNITEL Telkom University, and holding certifications including AWS Certified AI Practitioner, Google AI Professional, and Google Network Security.",
-                "Saya berfokus pada Software Engineering dan pengembangan web fullstack menggunakan React, Next.js, TypeScript, Python, dan Go. Saat ini saya aktif magang sebagai Full Stack Developer di Reacteev, menjabat sebagai Kepala Divisi Web Development di CCI UNITEL Universitas Telkom, serta meraih sertifikasi resmi AWS Certified AI Practitioner, Google AI Professional, dan Google Network Security."
+                "I focus on Software Engineering and full-stack web development with React, Next.js, TypeScript, Python, and Go. Currently interning as a Full Stack Developer at Reacteev, joining Telkomsel (Virtuship) as a Virtual Intern in Information Technology, leading the Web Development division at CCI UNITEL Telkom University, and holding certifications including AWS Certified AI Practitioner, Google AI Professional, and Google Network Security.",
+                "Saya berfokus pada Software Engineering dan pengembangan web fullstack menggunakan React, Next.js, TypeScript, Python, dan Go. Saat ini saya aktif magang sebagai Full Stack Developer di Reacteev, mengikuti Telkomsel (Virtuship) sebagai Virtual Intern Information Technology, menjabat sebagai Kepala Divisi Web Development di CCI UNITEL Universitas Telkom, serta meraih sertifikasi resmi AWS Certified AI Practitioner, Google AI Professional, dan Google Network Security."
               )}
             </p>
 

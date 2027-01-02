@@ -11,9 +11,9 @@ export const PERSONAL_INFO: PersonalInfo = {
   role: "Full Stack Developer",
   tagline: "Code that looks good. Systems that stay scalable & safe.",
   about:
-    "Mahasiswa Informatika Universitas Telkom (IPK 3.29/4.00) yang berfokus pada Software Engineering dan pengembangan web fullstack. Berpengalaman membangun SimGizi, Voluntrip, dan Manajemen Kontrakan Pa Iman, menggunakan React, Next.js, TypeScript, Python, dan Go, serta menjabat sebagai Kepala Divisi Web Development dan magang sebagai Full Stack Developer di Reacteev. Juara 3 CCI THE HACK melalui SimGizi. Meraih AWS Certified AI Practitioner, Google AI Professional Certificate, dan Google Network Security Specialization.",
+    "Mahasiswa Informatika Universitas Telkom (IPK 3.29/4.00) yang berfokus pada Software Engineering dan pengembangan web fullstack. Berpengalaman membangun SimGizi, Voluntrip, dan Manajemen Kontrakan Pa Iman, menggunakan React, Next.js, TypeScript, Python, dan Go, serta menjabat sebagai Kepala Divisi Web Development (CCI UNITEL), Full Stack Developer Intern di Reacteev, dan Virtual Intern IT di Telkomsel (Virtuship). Juara 3 CCI THE HACK melalui SimGizi. Meraih AWS Certified AI Practitioner, Google AI Professional Certificate, dan Google Network Security Specialization.",
   subheadline:
-    "Mahasiswa Informatika Universitas Telkom (IPK 3.29/4.00) yang berfokus pada Software Engineering dan pengembangan web fullstack. Berpengalaman membangun SimGizi, Voluntrip, dan Manajemen Kontrakan Pa Iman, serta menjabat sebagai Kepala Divisi Web Development (CCI UNITEL) dan Full Stack Developer Intern di Reacteev.",
+    "Mahasiswa Informatika Universitas Telkom (IPK 3.29/4.00) yang berfokus pada Software Engineering dan pengembangan web fullstack. Berpengalaman membangun SimGizi, Voluntrip, dan Manajemen Kontrakan Pa Iman, serta menjabat sebagai Kepala Divisi Web Development (CCI UNITEL), Full Stack Developer Intern di Reacteev, dan Virtual Intern IT di Telkomsel (Virtuship).",
   bio: `Sebagai mahasiswa **Sarjana Informatika di Universitas Telkom** (IPK 3.29/4.00), saya berfokus pada Software Engineering dan pengembangan web fullstack modern.
 
 Saya memiliki pengalaman langsung dalam membangun tiga aplikasi web full-stack utama:
@@ -21,7 +21,7 @@ Saya memiliki pengalaman langsung dalam membangun tiga aplikasi web full-stack u
 - **Voluntrip**: Platform perencana perjalanan interaktif dengan visualisasi peta rute dan manajemen anggaran terintegrasi.
 - **Manajemen Kontrakan Pa Iman**: Sistem manajemen terpusat administrasi dan pencatatan keuangan properti sewa kamar.
 
-Saat ini, saya aktif berkontribusi sebagai **Full Stack Developer Intern di Reacteev** dan memimpin rekan-rekan mahasiswa sebagai **Kepala Divisi Web Development di CCI UNITEL Universitas Telkom**. Saya juga tersertifikasi **AWS Certified AI Practitioner**, **Google AI Professional Certificate**, dan **Google Network Security Specialization**, memadukan arsitektur web modern dengan prinsip secure coding dan skalabilitas sistem.`,
+Saat ini, saya aktif berkontribusi sebagai **Full Stack Developer Intern di Reacteev**, **Virtual Intern Information Technology di Telkomsel (Virtuship)**, dan memimpin rekan-rekan mahasiswa sebagai **Kepala Divisi Web Development di CCI UNITEL Universitas Telkom**. Saya juga tersertifikasi **AWS Certified AI Practitioner**, **Google AI Professional Certificate**, dan **Google Network Security Specialization**, memadukan arsitektur web modern dengan prinsip secure coding dan skalabilitas sistem.`,
   status: "Available for opportunities",
   location: "Sumedang, Indonesia",
   email: "firmanajah366@gmail.com",
@@ -337,6 +337,21 @@ export const EXPERIENCES: ExperienceItem[] = [
       "Express.js",
       "REST API",
       "Full Stack Development",
+    ],
+    type: "Work",
+  },
+  {
+    period: "Nov 2026 – Sekarang",
+    role: "Virtual Intern, Information Technology",
+    company: "Telkomsel (Virtuship)",
+    location: "Indonesia",
+    description:
+      "Mengikuti program magang virtual berbasis proyek Telkomsel by Virtuship di bidang Information Technology dengan bimbingan mentor. Mempelajari tiga peran IT Professional: Application & Software Development, IT Infrastructure & Security, dan IT Infrastructure & Governance, serta mengerjakan studi kasus nyata industri dengan umpan balik langsung dari praktisi.",
+    technologies: [
+      "Application & Software Development",
+      "IT Infrastructure & Security",
+      "IT Infrastructure & Governance",
+      "Industry Case Studies",
     ],
     type: "Work",
   },

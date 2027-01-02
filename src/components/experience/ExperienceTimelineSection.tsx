@@ -14,7 +14,20 @@ import {
   Server,
   Globe,
   CheckCircle2,
+  ShieldCheck,
 } from "lucide-react";
+
+function isWorkExperience(exp: ExperienceItem): boolean {
+  const c = (exp.company || "").toLowerCase();
+  const r = (exp.role || "").toLowerCase();
+  return (
+    c.includes("reacteev") ||
+    c.includes("telkomsel") ||
+    c.includes("virtuship") ||
+    r.includes("intern") ||
+    Boolean(exp.type && exp.type.toLowerCase() === "work")
+  );
+}
 
 export function getExperienceAnchorId(exp: ExperienceItem, fallbackIndex?: number): string {
   const raw = `${exp.company || ""}-${exp.role || ""}`
@@ -38,6 +51,13 @@ const SECRET_DEV_LOGS: Record<
     moodEn: "Production Velocity",
     moodId: "Kecepatan Produksi",
     techTrophy: "Next.js · Express · REST API",
+  },
+  "Telkomsel (Virtuship)": {
+    en: "Exploring enterprise IT from end to end through Telkomsel by Virtuship! Tackling real-case industry studies across software development, infrastructure & security, and IT governance with direct feedback from practitioners.",
+    id: "Mengeksplorasi dunia IT enterprise secara menyeluruh lewat Telkomsel by Virtuship! Mengerjakan studi kasus industri nyata seputar pengembangan perangkat lunak, infrastruktur & keamanan, hingga tata kelola IT dengan masukan langsung dari praktisi.",
+    moodEn: "Enterprise IT Track",
+    moodId: "Jalur IT Enterprise",
+    techTrophy: "App Dev · Security · Governance",
   },
   "CCI UNITEL Universitas Telkom - Kepala Divisi": {
     en: "Stepping up to lead the Web Development Division at CCI Telkom University! Guiding members, structuring modern web roadmaps, and mentoring projects. True leadership is about empowering peers to level up together!",
@@ -101,6 +121,18 @@ const MILESTONE_HIGHLIGHTS: Record<string, { en: string[]; id: string[] }> = {
       "Merancang dan mengembangkan antarmuka front-end responsif terintegrasi API",
       "Membangun dan memelihara layanan back-end beserta REST API pendukung fitur",
       "Berpartisipasi dalam review kode produksi, pengujian sistem, dan siklus rilis modern",
+    ],
+  },
+  "Telkomsel (Virtuship)": {
+    en: [
+      "Participating in Telkomsel by Virtuship, a project-based virtual internship program in Information Technology, with mentor guidance.",
+      "Learning three IT Professional roles: Application & Software Development, IT Infrastructure & Security, and IT Infrastructure & Governance.",
+      "Working on real-case industry studies and receiving feedback from practitioners.",
+    ],
+    id: [
+      "Mengikuti program magang virtual berbasis proyek Telkomsel by Virtuship di bidang Information Technology dengan bimbingan mentor.",
+      "Mempelajari tiga peran IT Professional: Application & Software Development, IT Infrastructure & Security, dan IT Infrastructure & Governance.",
+      "Mengerjakan studi kasus nyata industri dan menerima umpan balik langsung dari praktisi.",
     ],
   },
   "CCI UNITEL Universitas Telkom - Kepala Divisi": {
@@ -233,39 +265,21 @@ export default function ExperienceTimelineSection({
   }, []);
 
   const workCount = useMemo(
-    () =>
-      initialExperiences.filter(
-        (e) =>
-          e.company.toLowerCase().includes("reacteev") ||
-          (e.type && e.type.toLowerCase() === "work")
-      ).length,
+    () => initialExperiences.filter(isWorkExperience).length,
     [initialExperiences]
   );
 
   const campusCount = useMemo(
-    () =>
-      initialExperiences.filter(
-        (e) =>
-          !e.company.toLowerCase().includes("reacteev") &&
-          (!e.type || e.type.toLowerCase() !== "work")
-      ).length,
+    () => initialExperiences.filter((e) => !isWorkExperience(e)).length,
     [initialExperiences]
   );
 
   const filteredExperiences = useMemo(() => {
     if (activeFilter === "ALL") return initialExperiences;
     if (activeFilter === "WORK") {
-      return initialExperiences.filter(
-        (e) =>
-          e.company.toLowerCase().includes("reacteev") ||
-          (e.type && e.type.toLowerCase() === "work")
-      );
+      return initialExperiences.filter(isWorkExperience);
     }
-    return initialExperiences.filter(
-      (e) =>
-        !e.company.toLowerCase().includes("reacteev") &&
-        (!e.type || e.type.toLowerCase() !== "work")
-    );
+    return initialExperiences.filter((e) => !isWorkExperience(e));
   }, [initialExperiences, activeFilter]);
 
   const toggleLog = (key: string) => {
@@ -282,6 +296,8 @@ export default function ExperienceTimelineSection({
     const c = company.toLowerCase();
     const r = (role || "").toLowerCase();
     if (c.includes("reacteev")) return { Icon: Terminal, bg: "bg-[#A8E5FF]", text: "text-[#0C4A6E]" };
+    if (c.includes("telkomsel") || c.includes("virtuship"))
+      return { Icon: ShieldCheck, bg: "bg-[#FECDD3]", text: "text-[#881337]" };
     if (r.includes("kepala") || r.includes("lead") || r.includes("head"))
       return { Icon: Sparkles, bg: "bg-[#FEF08A]", text: "text-[#713F12]" };
     if (c.includes("central computer") || c.includes("cci"))
@@ -307,6 +323,14 @@ export default function ExperienceTimelineSection({
       description = t(
         "Assisting in designing, developing, and maintaining scalable web applications and REST APIs as a Full Stack Developer Intern. Engineering responsive front-end interfaces integrated with APIs and services, and building resilient back-end REST endpoints.",
         "Membantu merancang, mengembangkan, dan memelihara aplikasi web serta API sebagai Full Stack Developer Intern. Mengembangkan antarmuka front-end aplikasi web yang responsif dan terintegrasi dengan API, serta membangun dan memelihara layanan back-end beserta REST API untuk mendukung fitur aplikasi."
+      );
+    } else if (c.includes("telkomsel") || c.includes("virtuship")) {
+      role = t("Virtual Intern, Information Technology", "Virtual Intern, Teknologi Informasi");
+      period = t("Nov 2026 – Present", "Nov 2026 – Sekarang");
+      ongoing = true;
+      description = t(
+        "Participating in Telkomsel by Virtuship, a project-based virtual internship program in Information Technology with mentor guidance, covering software development, infrastructure & security, and IT governance through real-case industry studies.",
+        "Mengikuti program magang virtual berbasis proyek Telkomsel by Virtuship di bidang Information Technology dengan bimbingan mentor, mencakup pengembangan perangkat lunak, infrastruktur & keamanan, serta tata kelola IT melalui studi kasus nyata industri."
       );
     } else if (r.includes("kepala") || r.includes("head") || r.includes("lead")) {
       role = t("Head of Web Development Division", "Kepala Divisi Web Development");

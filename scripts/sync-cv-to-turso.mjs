@@ -5,6 +5,21 @@ const client = createClient({
   authToken: process.env.TURSO_AUTH_TOKEN || "",
 });
 
+async function withRetry(label, fn, maxAttempts = 5) {
+  let lastErr;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastErr = err;
+      if (attempt === maxAttempts) break;
+      console.warn(`  ⚠ [${label}] attempt ${attempt} failed (${err?.message || err}), retrying in 2s...`);
+      await new Promise((r) => setTimeout(r, 2000));
+    }
+  }
+  throw lastErr;
+}
+
 async function syncCvToTurso() {
   console.log("⚡ Starting Sync from CV_Moch_Firmansyah.md to Turso Database...");
 
@@ -18,9 +33,9 @@ async function syncCvToTurso() {
     tagline: "Code that looks good. Systems that stay scalable & safe.",
     headline: "Full Stack Developer & Software Engineering Enthusiast",
     subheadline:
-      "Mahasiswa Informatika Universitas Telkom (IPK 3.29/4.00) yang berfokus pada Software Engineering dan pengembangan web fullstack. Berpengalaman membangun SimGizi, Voluntrip, dan Manajemen Kontrakan Pa Iman, serta menjabat sebagai Kepala Divisi Web Development (CCI UNITEL) dan Full Stack Developer Intern di Reacteev.",
+      "Mahasiswa Informatika Universitas Telkom (IPK 3.29/4.00) yang berfokus pada Software Engineering dan pengembangan web fullstack. Berpengalaman membangun SimGizi, Voluntrip, dan Manajemen Kontrakan Pa Iman, serta menjabat sebagai Kepala Divisi Web Development (CCI UNITEL), Full Stack Developer Intern di Reacteev, dan Virtual Intern IT di Telkomsel (Virtuship).",
     about:
-      "Mahasiswa Informatika Universitas Telkom (IPK 3.29/4.00) yang berfokus pada Software Engineering dan pengembangan web fullstack. Berpengalaman membangun tiga aplikasi web full-stack: SimGizi, Voluntrip, dan Manajemen Kontrakan Pa Iman, menggunakan React, Next.js, TypeScript, Python, dan Go, serta menjabat sebagai Kepala Divisi Web Development dan magang sebagai Full Stack Developer di Reacteev. Juara 3 CCI THE HACK melalui SimGizi. Meraih AWS Certified AI Practitioner, Google AI Professional Certificate, dan Google Network Security Specialization. Terbiasa berkolaborasi dengan UI/UX designer dan backend developer untuk membangun solusi digital yang scalable dan berkualitas.",
+      "Mahasiswa Informatika Universitas Telkom (IPK 3.29/4.00) yang berfokus pada Software Engineering dan pengembangan web fullstack. Berpengalaman membangun tiga aplikasi web full-stack: SimGizi, Voluntrip, dan Manajemen Kontrakan Pa Iman, menggunakan React, Next.js, TypeScript, Python, dan Go, serta menjabat sebagai Kepala Divisi Web Development (CCI UNITEL), Full Stack Developer Intern di Reacteev, dan Virtual Intern IT di Telkomsel (Virtuship). Juara 3 CCI THE HACK melalui SimGizi. Meraih AWS Certified AI Practitioner, Google AI Professional Certificate, dan Google Network Security Specialization. Terbiasa berkolaborasi dengan UI/UX designer dan backend developer untuk membangun solusi digital yang scalable dan berkualitas.",
     bio: `Sebagai mahasiswa **Sarjana Informatika di Universitas Telkom** (IPK 3.29/4.00), saya berfokus pada Software Engineering dan pengembangan web fullstack modern.
 
 Saya memiliki pengalaman langsung dalam membangun tiga aplikasi web full-stack utama:
@@ -28,7 +43,7 @@ Saya memiliki pengalaman langsung dalam membangun tiga aplikasi web full-stack u
 - **Voluntrip**: Platform perencana perjalanan interaktif dengan visualisasi peta rute dan manajemen anggaran terintegrasi.
 - **Manajemen Kontrakan Pa Iman**: Sistem manajemen terpusat administrasi dan pencatatan keuangan properti sewa kamar.
 
-Saat ini, saya aktif berkontribusi sebagai **Full Stack Developer Intern di Reacteev** dan memimpin rekan-rekan mahasiswa sebagai **Kepala Divisi Web Development di CCI UNITEL Universitas Telkom**. Saya juga tersertifikasi **AWS Certified AI Practitioner**, **Google AI Professional Certificate**, dan **Google Network Security Specialization**, memadukan arsitektur web modern dengan prinsip secure coding dan skalabilitas sistem.`,
+Saat ini, saya aktif berkontribusi sebagai **Full Stack Developer Intern di Reacteev**, **Virtual Intern Information Technology di Telkomsel (Virtuship)**, dan memimpin rekan-rekan mahasiswa sebagai **Kepala Divisi Web Development di CCI UNITEL Universitas Telkom**. Saya juga tersertifikasi **AWS Certified AI Practitioner**, **Google AI Professional Certificate**, dan **Google Network Security Specialization**, memadukan arsitektur web modern dengan prinsip secure coding dan skalabilitas sistem.`,
     status: "Available for opportunities",
     location: "Sumedang, Indonesia",
     email: "firmanajah366@gmail.com",
@@ -44,8 +59,9 @@ Saat ini, saya aktif berkontribusi sebagai **Full Stack Developer Intern di Reac
     }),
   };
 
-  await client.execute({
-    sql: `
+  await withRetry("profile", () =>
+    client.execute({
+      sql: `
       INSERT INTO profile (
         id, name, short_name, role, tagline, headline, subheadline, about, bio, status, location, email, phone, avatar, resume_url, social_links
       ) VALUES (
@@ -68,13 +84,13 @@ Saat ini, saya aktif berkontribusi sebagai **Full Stack Developer Intern di Reac
         resume_url = excluded.resume_url,
         social_links = excluded.social_links
     `,
-    args: profileData,
-  });
+      args: profileData,
+    })
+  );
   console.log("✓ Profile updated successfully.");
 
-  // 2. UPDATE EXPERIENCES
+  // 2. UPDATE EXPERIENCES (atomic batch)
   console.log("--> Syncing [experiences] table...");
-  await client.execute("DELETE FROM experiences");
 
   const experiences = [
     {
@@ -91,6 +107,20 @@ Saat ini, saya aktif berkontribusi sebagai **Full Stack Developer Intern di Reac
         "Express.js",
         "REST API",
         "Full Stack Development",
+      ]),
+    },
+    {
+      period: "Nov 2026 – Sekarang",
+      role: "Virtual Intern, Information Technology",
+      company: "Telkomsel (Virtuship)",
+      location: "Indonesia",
+      description:
+        "Mengikuti program magang virtual berbasis proyek Telkomsel by Virtuship di bidang Information Technology dengan bimbingan mentor. Mempelajari tiga peran IT Professional: Application & Software Development, IT Infrastructure & Security, dan IT Infrastructure & Governance, serta mengerjakan studi kasus nyata industri dengan umpan balik langsung dari praktisi.",
+      technologies: JSON.stringify([
+        "Application & Software Development",
+        "IT Infrastructure & Security",
+        "IT Infrastructure & Governance",
+        "Industry Case Studies",
       ]),
     },
     {
@@ -157,20 +187,25 @@ Saat ini, saya aktif berkontribusi sebagai **Full Stack Developer Intern di Reac
     },
   ];
 
-  for (const exp of experiences) {
-    await client.execute({
-      sql: `
-        INSERT INTO experiences (period, role, company, location, description, technologies)
-        VALUES (:period, :role, :company, :location, :description, :technologies)
-      `,
-      args: exp,
-    });
-  }
+  await withRetry("experiences", () =>
+    client.batch(
+      [
+        "DELETE FROM experiences",
+        ...experiences.map((exp) => ({
+          sql: `
+            INSERT INTO experiences (period, role, company, location, description, technologies)
+            VALUES (:period, :role, :company, :location, :description, :technologies)
+          `,
+          args: exp,
+        })),
+      ],
+      "write"
+    )
+  );
   console.log(`✓ Synchronized ${experiences.length} experiences.`);
 
-  // 3. UPDATE PROJECTS
+  // 3. UPDATE PROJECTS (atomic batch)
   console.log("--> Syncing [projects] table...");
-  await client.execute("DELETE FROM projects");
 
   const projects = [
     {
@@ -274,23 +309,28 @@ Saat ini, saya aktif berkontribusi sebagai **Full Stack Developer Intern di Reac
     },
   ];
 
-  for (const proj of projects) {
-    await client.execute({
-      sql: `
-        INSERT INTO projects (
-          id, title, subtitle, category, image, description, long_description, tags, metrics, year, demo_url, github_url, highlights, featured
-        ) VALUES (
-          :id, :title, :subtitle, :category, :image, :description, :long_description, :tags, :metrics, :year, :demo_url, :github_url, :highlights, :featured
-        )
-      `,
-      args: proj,
-    });
-  }
+  await withRetry("projects", () =>
+    client.batch(
+      [
+        "DELETE FROM projects",
+        ...projects.map((proj) => ({
+          sql: `
+            INSERT INTO projects (
+              id, title, subtitle, category, image, description, long_description, tags, metrics, year, demo_url, github_url, highlights, featured
+            ) VALUES (
+              :id, :title, :subtitle, :category, :image, :description, :long_description, :tags, :metrics, :year, :demo_url, :github_url, :highlights, :featured
+            )
+          `,
+          args: proj,
+        })),
+      ],
+      "write"
+    )
+  );
   console.log(`✓ Synchronized ${projects.length} projects.`);
 
-  // 4. UPDATE SKILLS & CERTIFICATIONS
+  // 4. UPDATE SKILLS & CERTIFICATIONS (atomic batch)
   console.log("--> Syncing [skills] table...");
-  await client.execute("DELETE FROM skills");
 
   const skillsList = [
     // Bahasa Pemrograman
@@ -438,25 +478,31 @@ Saat ini, saya aktif berkontribusi sebagai **Full Stack Developer Intern di Reac
     },
   ];
 
-  for (const sk of skillsList) {
-    await client.execute({
-      sql: `
-        INSERT INTO skills (name, category, level, percent, logo, highlight, issuer, issue_date, credential_id)
-        VALUES (:name, :category, :level, :percent, :logo, :highlight, :issuer, :issue_date, :credential_id)
-      `,
-      args: {
-        name: sk.name,
-        category: sk.category,
-        level: sk.level,
-        percent: null,
-        logo: null,
-        highlight: sk.highlight,
-        issuer: sk.issuer || null,
-        issue_date: sk.issue_date || null,
-        credential_id: sk.credential_id || null,
-      },
-    });
-  }
+  await withRetry("skills", () =>
+    client.batch(
+      [
+        "DELETE FROM skills",
+        ...skillsList.map((sk) => ({
+          sql: `
+            INSERT INTO skills (name, category, level, percent, logo, highlight, issuer, issue_date, credential_id)
+            VALUES (:name, :category, :level, :percent, :logo, :highlight, :issuer, :issue_date, :credential_id)
+          `,
+          args: {
+            name: sk.name,
+            category: sk.category,
+            level: sk.level,
+            percent: null,
+            logo: null,
+            highlight: sk.highlight,
+            issuer: sk.issuer || null,
+            issue_date: sk.issue_date || null,
+            credential_id: sk.credential_id || null,
+          },
+        })),
+      ],
+      "write"
+    )
+  );
   console.log(`✓ Synchronized ${skillsList.length} skills and certifications.`);
 
   console.log("🎉 TURSO DATABASE SYNC COMPLETED SUCCESSFULLY!");

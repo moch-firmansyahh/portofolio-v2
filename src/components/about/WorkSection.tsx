@@ -14,6 +14,14 @@ function ReacteevLogo() {
   );
 }
 
+function TelkomselLogo() {
+  return (
+    <div className="w-9 h-9 rounded-lg bg-[#FECDD3] flex items-center justify-center font-mono font-bold text-xs text-[#881337] shrink-0">
+      TS
+    </div>
+  );
+}
+
 function CCILogo() {
   return (
     <div className="w-9 h-9 rounded-lg bg-[#FEF08A] flex items-center justify-center font-mono font-bold text-xs text-[#713F12] shrink-0">
@@ -111,7 +119,41 @@ const WorkSection = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
               </div>
             </motion.article>
 
-            {/* ITEM 2: CCI UNITEL Universitas Telkom - Kepala Divisi */}
+            {/* ITEM 2: Telkomsel (Virtuship) */}
+            <motion.article
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="flex flex-col gap-3.5 pb-10 border-b border-neutral-100 last:border-b-0"
+            >
+              <div className="flex items-center gap-3">
+                <TelkomselLogo />
+                <div>
+                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900">
+                    Telkomsel (Virtuship)
+                  </h3>
+                  <p className="font-mono text-xs font-bold text-neutral-600">
+                    {t("Virtual Intern, Information Technology", "Virtual Intern, Teknologi Informasi")}
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-sm sm:text-base leading-relaxed text-neutral-700 max-w-3xl">
+                {t(
+                  "Participating in Telkomsel by Virtuship, a project-based virtual internship program in Information Technology with mentor guidance. Learning three IT Professional roles—Application & Software Development, IT Infrastructure & Security, and IT Infrastructure & Governance—while working on real-case industry studies with practitioner feedback.",
+                  "Mengikuti program magang virtual berbasis proyek Telkomsel by Virtuship di bidang Information Technology dengan bimbingan mentor. Mempelajari tiga peran IT Professional—Application & Software Development, IT Infrastructure & Security, dan IT Infrastructure & Governance—serta mengerjakan studi kasus nyata industri dengan umpan balik langsung dari praktisi."
+                )}
+              </p>
+
+              <div className="pt-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FECDD3] border border-[#FDA4AF] rounded-md font-mono text-xs font-black text-neutral-900 tracking-wider">
+                  {t("NOV 2026 - PRESENT", "NOV 2026 - SEKARANG")}
+                </span>
+              </div>
+            </motion.article>
+
+            {/* ITEM 3: CCI UNITEL Universitas Telkom - Kepala Divisi */}
             <motion.article
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}

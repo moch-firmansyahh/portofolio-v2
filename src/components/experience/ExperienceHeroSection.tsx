@@ -51,10 +51,15 @@ function FigmaCareerBar({ experiences }: { experiences: ExperienceItem[] }) {
       let localizedRole = exp.role || "";
       let localizedPeriod = exp.period || "";
 
-      if (c.includes("reacteev") || (exp.type && exp.type.toLowerCase() === "work")) {
+      if (c.includes("reacteev")) {
         shortLabel = "Reacteev";
         shortRole = t("Full Stack Intern", "Magang Full Stack");
         localizedRole = t("Full Stack Developer Intern", "Magang Full Stack Developer");
+        localizedPeriod = t("Nov 2026 – Present", "Nov 2026 – Sekarang");
+      } else if (c.includes("telkomsel") || c.includes("virtuship")) {
+        shortLabel = "Telkomsel";
+        shortRole = t("IT Virtual Intern", "Virtual Intern IT");
+        localizedRole = t("Virtual Intern, Information Technology", "Virtual Intern, Teknologi Informasi");
         localizedPeriod = t("Nov 2026 – Present", "Nov 2026 – Sekarang");
       } else if (r.includes("kepala") || r.includes("head") || r.includes("lead")) {
         shortLabel = "CCI Web Lead";
@@ -141,7 +146,7 @@ function FigmaCareerBar({ experiences }: { experiences: ExperienceItem[] }) {
 
       {/* Horizontal Career Track */}
       <div className="overflow-x-auto scrollbar-none pb-1">
-        <div className="relative min-w-[540px] flex items-start justify-between gap-3 pt-1">
+        <div className="relative min-w-[600px] flex items-start justify-between gap-3 pt-1">
           {/* Sleek Cyan Line */}
           <div className="absolute left-[10%] right-[10%] top-[41px] h-0.5 bg-[#00C2FF]/35 pointer-events-none overflow-hidden">
             <motion.div
